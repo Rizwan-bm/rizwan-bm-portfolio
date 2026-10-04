@@ -189,10 +189,10 @@
 @utility glass-card {
   background: linear-gradient(
     160deg,
-    var(--glass-from, oklch(0.98 0.02 250 / 7%)),
-    var(--glass-to, oklch(0.98 0.02 250 / 2%))
+    oklch(0.98 0.02 250 / 7%),
+    oklch(0.98 0.02 250 / 2%)
   );
-  border: 1px solid var(--glass-border, oklch(0.98 0.02 250 / 10%));
+  border: 1px solid oklch(0.98 0.02 250 / 10%);
   backdrop-filter: blur(14px);
   transition:
     transform 0.35s ease,
@@ -367,56 +367,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Light theme (dark is default on :root) */
-:root.light {
-  --background: oklch(0.975 0.008 250);
-  --foreground: oklch(0.2 0.04 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.04 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.04 265);
-  --primary: oklch(0.55 0.2 255);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.94 0.015 250);
-  --secondary-foreground: oklch(0.2 0.04 265);
-  --muted: oklch(0.94 0.015 250);
-  --muted-foreground: oklch(0.45 0.03 260);
-  --accent: oklch(0.58 0.15 215);
-  --accent-foreground: oklch(0.99 0 0);
-  --border: oklch(0.2 0.04 265 / 12%);
-  --input: oklch(0.2 0.04 265 / 16%);
-  --ring: oklch(0.55 0.2 255);
-  --glass-from: oklch(1 0 0 / 75%);
-  --glass-to: oklch(1 0 0 / 45%);
-  --glass-border: oklch(0.2 0.04 265 / 10%);
-  --gradient-text: linear-gradient(100deg, oklch(0.25 0.06 265), oklch(0.55 0.2 250));
-  --shadow-glow: 0 0 0 1px oklch(0.55 0.2 255 / 25%), 0 18px 50px -24px oklch(0.55 0.2 255 / 45%);
-  color-scheme: light;
-}
-
-/* Smooth theme cross-fade */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.45s;
-}
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.reveal.in-view {
-  opacity: 1;
-  transform: none;
-}
-.tilt-3d {
-  transform-style: preserve-3d;
-  transition: transform 0.25s ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .tilt-3d { transform: none !important; }
 }

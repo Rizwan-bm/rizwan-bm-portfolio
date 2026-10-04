@@ -13,7 +13,7 @@ export function DevTerminal() {
 
   useEffect(() => {
     if (step >= lines.length) return;
-    const cmd = lines[step].cmd;
+    const cmd = lines[step]?.cmd ?? "";
     if (typed.length < cmd.length) {
       const t = setTimeout(() => setTyped(cmd.slice(0, typed.length + 1)), 55);
       return () => clearTimeout(t);

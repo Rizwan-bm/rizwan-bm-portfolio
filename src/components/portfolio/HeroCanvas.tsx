@@ -55,15 +55,17 @@ export function HeroCanvas() {
       });
       for (let i = 0; i < proj.length; i++) {
         for (let j = i + 1; j < proj.length; j++) {
-          const dx = proj[i].x - proj[j].x;
-          const dy = proj[i].y - proj[j].y;
+          const a = proj[i]!;
+          const b = proj[j]!;
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
           const d = Math.hypot(dx, dy);
           if (d < 120) {
             ctx.strokeStyle = `color-mix(in oklch, ${color} ${Math.round((1 - d / 120) * 35)}%, transparent)`;
             ctx.lineWidth = 0.6;
             ctx.beginPath();
-            ctx.moveTo(proj[i].x, proj[i].y);
-            ctx.lineTo(proj[j].x, proj[j].y);
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
             ctx.stroke();
           }
         }

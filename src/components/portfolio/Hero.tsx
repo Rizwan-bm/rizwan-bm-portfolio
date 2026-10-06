@@ -25,18 +25,10 @@ const stats = [
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
+    <section id="home" className="hero-surface relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
       <div
         aria-hidden
         className="tech-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(70%_60%_at_50%_20%,black,transparent)]"
-      />
-      <div
-        aria-hidden
-        className="animate-orb absolute -top-40 right-[-10%] size-[34rem] rounded-full bg-primary/25 blur-[130px]"
-      />
-      <div
-        aria-hidden
-        className="animate-orb absolute bottom-[-10rem] left-[-8rem] size-[26rem] rounded-full bg-accent/20 blur-[120px] [animation-delay:-8s]"
       />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 md:grid-cols-[1.1fr_0.9fr]">

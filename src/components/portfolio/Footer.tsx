@@ -11,7 +11,7 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-card/30">
+    <footer className="border-t border-border bg-navy-deep">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
         <div>
           <p className="font-display text-lg font-bold text-gradient">B M Rizwan</p>

@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep portfolio colors, surface gradients, and shadows in semantic tokens in src/styles.css; components consume those tokens so the theme stays cohesive.

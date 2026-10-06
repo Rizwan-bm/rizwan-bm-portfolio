@@ -25,14 +25,15 @@ const details = [
 
 export function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [sending, setSending] = useState(false);
 
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
     const parsed = schema.safeParse(data);
 
     if (!parsed.success) {
-      event.preventDefault();
       const next: Record<string, string> = {};
       for (const issue of parsed.error.issues) {
         const key = String(issue.path[0]);
@@ -43,6 +44,30 @@ export function Contact() {
     }
 
     setErrors({});
+    setSending(true);
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/bm.rizwan.it@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...parsed.data,
+          _subject: `Portfolio: ${parsed.data.subject}`,
+          _replyto: parsed.data.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      if (!res.ok || String(json.success) === "false") {
+        throw new Error(json.message || "Failed to send");
+      }
+      toast.success("Message sent! I'll get back to you soon.");
+      form.reset();
+    } catch {
+      toast.error("Couldn't send your message. Please email me directly at bm.rizwan.it@gmail.com.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (

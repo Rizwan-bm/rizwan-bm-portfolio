@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Download, Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -106,6 +106,11 @@ export function Contact() {
               </li>
             ))}
           </ul>
+          <Button asChild size="lg" className="mt-7 w-full rounded-full">
+            <a href="/BM-Rizwan-CV.pdf" download="BM-Rizwan-Resume.pdf">
+              <Download /> Download Resume
+            </a>
+          </Button>
         </div>
 
         <form action="https://formsubmit.co/bm.rizwan.it@gmail.com" method="POST" onSubmit={onSubmit} noValidate className="glass-card rounded-3xl p-7">

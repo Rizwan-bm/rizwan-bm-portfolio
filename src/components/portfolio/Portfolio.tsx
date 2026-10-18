@@ -1,4 +1,5 @@
-import { Award, Bot, Compass, ExternalLink } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Award, Bot, ChevronLeft, ChevronRight, Compass, ExternalLink } from "lucide-react";
 import { Section } from "./Section";
 import webDesignCert from "@/assets/web-design-certificate.jpg.asset.json";
 import frontEndWebDevCert from "@/assets/front-end-web-development-certificate.png.asset.json";

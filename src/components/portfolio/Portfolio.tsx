@@ -42,36 +42,38 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      <article className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-10">
-        <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
-        <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl">
-            <div className="grid size-14 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/40">
-              <Bot className="size-7" />
+      {[thinkbotProject, tooloraProject].map((project) => (
+        <article key={project.name} className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-10">
+          <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
+          <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <div className="grid size-14 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/40">
+                <project.icon className="size-7" />
+              </div>
+              <p className="mt-5 font-mono text-xs tracking-widest text-accent uppercase">{project.category}</p>
+              <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{project.name}</h3>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {project.description}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2" aria-label="Project technologies">
+                {project.tags.map((technology) => (
+                  <span key={technology} className="rounded-full border border-border bg-background/50 px-3 py-1 font-mono text-xs text-muted-foreground">
+                    {technology}
+                  </span>
+                ))}
+              </div>
             </div>
-            <p className="mt-5 font-mono text-xs tracking-widest text-accent uppercase">AI Assistant</p>
-            <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">ThinkBot</h3>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              An intelligent assistant designed to deliver a focused, approachable conversational experience.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2" aria-label="Project technologies">
-              {['Web App', 'Artificial Intelligence', 'Responsive UI'].map((technology) => (
-                <span key={technology} className="rounded-full border border-border bg-background/50 px-3 py-1 font-mono text-xs text-muted-foreground">
-                  {technology}
-                </span>
-              ))}
-            </div>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              View live project <ExternalLink className="size-4" />
+            </a>
           </div>
-          <a
-            href="https://rizwan-bm.github.io/ThinkBot/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            View live project <ExternalLink className="size-4" />
-          </a>
-        </div>
-      </article>
+        </article>
+      ))}
 
       <h3 id="certificates" className="mt-16 mb-6 text-center font-display text-2xl font-bold">Certificates</h3>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

@@ -33,6 +33,25 @@ const certificates = [
   { name: "Artificial Intelligence & Cyber Security", org: "Mars Tech", year: "In Progress" },
 ];
 
+const projects = [
+  {
+    name: "ThinkBot",
+    category: "AI Assistant",
+    icon: Bot,
+    description: "An intelligent assistant designed to deliver a focused, approachable conversational experience.",
+    tags: ['Web App', 'Artificial Intelligence', 'Responsive UI'],
+    url: "https://rizwan-bm.github.io/ThinkBot/",
+  },
+  {
+    name: "Toolora",
+    category: "AI Tool Directory",
+    icon: Compass,
+    description: "A friendly directory that matches whatever you're making with the right AI tool, from writing and design to coding and research.",
+    tags: ['Web App', 'AI Tools', 'Responsive UI'],
+    url: "https://rizwan-bm.github.io/Toolora/",
+  },
+];
+
 export function Portfolio() {
   return (
     <Section

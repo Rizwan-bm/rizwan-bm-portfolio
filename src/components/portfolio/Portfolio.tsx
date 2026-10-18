@@ -61,40 +61,37 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      <div className="space-y-4">
+      <div className="mx-auto grid max-w-2xl gap-4 sm:grid-cols-2">
         {projects.map((project) => (
-          <article key={project.name} className="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-6">
+          <article key={project.name} className="glass-card relative flex flex-col overflow-hidden rounded-xl p-4">
             <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
-            <div className="relative flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-6">
-              <div className="min-w-0 max-w-xl">
-                <div className="grid size-8 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/40">
-                  <project.icon className="size-5" />
-                </div>
-                <p className="mt-3 font-mono text-[11px] tracking-widest text-accent uppercase">{project.category}</p>
-                <h3 className="mt-1 font-display text-lg font-bold sm:text-xl">{project.name}</h3>
-                <p className="mt-2 max-w-lg text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  {project.description}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Project technologies">
-                  {project.tags.map((technology) => (
-                    <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-                      {technology}
-                    </span>
-                  ))}
-                </div>
+            <div className="relative flex min-h-0 flex-1 flex-col">
+              <div className="grid size-7 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/40">
+                <project.icon className="size-4" />
+              </div>
+              <p className="mt-2 font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
+              <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Project technologies">
+                {project.tags.map((technology) => (
+                  <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
+                    {technology}
+                  </span>
+                ))}
               </div>
               <a
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="mt-3 inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                View live project <ExternalLink className="size-4" />
+                View live project <ExternalLink className="size-3.5" />
               </a>
             </div>
           </article>
         ))}
       </div>
+
 
       <h3 id="certificates" className="mt-16 mb-6 text-center font-display text-2xl font-bold">Certificates</h3>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

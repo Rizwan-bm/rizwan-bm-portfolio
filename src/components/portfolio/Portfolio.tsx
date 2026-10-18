@@ -54,6 +54,37 @@ const projects = [
 ];
 
 export function Portfolio() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canScroll, setCanScroll] = useState<[boolean, boolean]>([false, true]);
+
+  const updateArrows = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    setCanScroll([track.scrollLeft > 4, track.scrollLeft < max - 4]);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    updateArrows();
+    track.addEventListener("scroll", updateArrows, { passive: true });
+    window.addEventListener("resize", updateArrows);
+    return () => {
+      track.removeEventListener("scroll", updateArrows);
+      window.removeEventListener("resize", updateArrows);
+    };
+  }, [updateArrows]);
+
+  const slide = (direction: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector("article");
+    const step = card ? card.clientWidth + 16 : track.clientWidth * 0.8;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({ left: direction * step, behavior: reduced ? "auto" : "smooth" });
+  };
+
   return (
     <Section
       id="portfolio"

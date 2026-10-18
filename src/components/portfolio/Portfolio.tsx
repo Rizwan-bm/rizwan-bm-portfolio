@@ -61,7 +61,7 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="mx-auto grid max-w-2xl gap-4 sm:grid-cols-2">
         {projects.map((project) => (
           <article key={project.name} className="glass-card relative flex flex-col overflow-hidden rounded-xl p-4">
             <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />

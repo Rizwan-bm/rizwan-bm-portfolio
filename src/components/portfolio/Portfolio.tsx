@@ -61,7 +61,7 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      {[thinkbotProject, tooloraProject].map((project) => (
+      {projects.map((project) => (
         <article key={project.name} className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-10">
           <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
           <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">

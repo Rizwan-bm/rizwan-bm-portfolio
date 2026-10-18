@@ -61,23 +61,23 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      <div className="space-y-8">
+      <div className="space-y-4">
         {projects.map((project) => (
-          <article key={project.name} className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-10">
+          <article key={project.name} className="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-6">
             <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
-            <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-2xl">
-                <div className="grid size-14 place-items-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/40">
-                  <project.icon className="size-7" />
+            <div className="relative flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-6">
+              <div className="min-w-0 max-w-xl">
+                <div className="grid size-10 place-items-center rounded-lg bg-primary/15 text-primary ring-1 ring-primary/40">
+                  <project.icon className="size-6" />
                 </div>
-                <p className="mt-5 font-mono text-xs tracking-widest text-accent uppercase">{project.category}</p>
-                <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{project.name}</h3>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <p className="mt-3 font-mono text-[11px] tracking-widest text-accent uppercase">{project.category}</p>
+                <h3 className="mt-1 font-display text-lg font-bold sm:text-xl">{project.name}</h3>
+                <p className="mt-2 max-w-lg text-xs leading-relaxed text-muted-foreground sm:text-sm">
                   {project.description}
                 </p>
-                <div className="mt-5 flex flex-wrap gap-2" aria-label="Project technologies">
+                <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Project technologies">
                   {project.tags.map((technology) => (
-                    <span key={technology} className="rounded-full border border-border bg-background/50 px-3 py-1 font-mono text-xs text-muted-foreground">
+                    <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
                       {technology}
                     </span>
                   ))}
@@ -87,7 +87,7 @@ export function Portfolio() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 View live project <ExternalLink className="size-4" />
               </a>

@@ -129,16 +129,18 @@ export function Portfolio() {
       <div className="relative">
         <button
           type="button"
-          aria-label="Scroll certificates left"
           onClick={() => slide(-1)}
-          className="absolute -left-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary sm:grid"
+          disabled={!canScroll[0]}
+          aria-label="Scroll certificates left"
+          className="absolute -left-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40 sm:grid"
         >
           <ChevronLeft className="size-4" />
         </button>
         <button
           type="button"
-          aria-label="Scroll certificates right"
           onClick={() => slide(1)}
+          disabled={!canScroll[1]}
+          aria-label="Scroll certificates right"
           className="absolute -right-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary sm:grid"
         >
           <ChevronRight className="size-4" />

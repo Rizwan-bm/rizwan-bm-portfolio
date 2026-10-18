@@ -67,8 +67,8 @@ export function Portfolio() {
             <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
             <div className="relative flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-6">
               <div className="min-w-0 max-w-xl">
-                <div className="grid size-10 place-items-center rounded-lg bg-primary/15 text-primary ring-1 ring-primary/40">
-                  <project.icon className="size-6" />
+                <div className="grid size-8 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/40">
+                  <project.icon className="size-5" />
                 </div>
                 <p className="mt-3 font-mono text-[11px] tracking-widest text-accent uppercase">{project.category}</p>
                 <h3 className="mt-1 font-display text-lg font-bold sm:text-xl">{project.name}</h3>

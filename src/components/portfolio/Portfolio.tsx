@@ -1,4 +1,5 @@
-import { Award, Bot, Compass, ExternalLink } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Award, Bot, ChevronLeft, ChevronRight, Compass, ExternalLink } from "lucide-react";
 import { Section } from "./Section";
 import webDesignCert from "@/assets/web-design-certificate.jpg.asset.json";
 import frontEndWebDevCert from "@/assets/front-end-web-development-certificate.png.asset.json";
@@ -53,6 +54,37 @@ const projects = [
 ];
 
 export function Portfolio() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canScroll, setCanScroll] = useState<[boolean, boolean]>([false, true]);
+
+  const updateArrows = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    setCanScroll([track.scrollLeft > 4, track.scrollLeft < max - 4]);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    updateArrows();
+    track.addEventListener("scroll", updateArrows, { passive: true });
+    window.addEventListener("resize", updateArrows);
+    return () => {
+      track.removeEventListener("scroll", updateArrows);
+      window.removeEventListener("resize", updateArrows);
+    };
+  }, [updateArrows]);
+
+  const slide = (direction: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector("article");
+    const step = card ? card.clientWidth + 16 : track.clientWidth * 0.8;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({ left: direction * step, behavior: reduced ? "auto" : "smooth" });
+  };
+
   return (
     <Section
       id="portfolio"
@@ -94,40 +126,66 @@ export function Portfolio() {
 
 
       <h3 id="certificates" className="mt-16 mb-6 text-center font-display text-2xl font-bold">Certificates</h3>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {certificates.map((c) => (
-          <article key={c.name} className="glass-card flex flex-col rounded-2xl p-6">
-            {c.image ? (
-              <div className="overflow-hidden rounded-xl border border-border bg-background/50">
-                <img
-                  src={c.image}
-                  alt={`${c.name} certificate`}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-            ) : (
-              <Award className="size-5 text-primary" />
-            )}
-            <h4 className="mt-4 font-display text-base font-semibold">{c.name}</h4>
-            <p className="mt-1 text-sm text-muted-foreground">{c.org}</p>
-            <p className="mt-3 font-mono text-xs tracking-wide text-accent uppercase">{c.year}</p>
-            {c.verifyUrl ? (
-              <a
-                href={c.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
-              >
-                Verify certificate <ExternalLink className="size-3.5" />
-              </a>
-            ) : (
-              <span className="mt-4 text-xs text-muted-foreground/70">
-                Certificate link available on request
-              </span>
-            )}
-          </article>
-        ))}
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => slide(-1)}
+          disabled={!canScroll[0]}
+          aria-label="Scroll certificates left"
+          className="absolute -left-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40 sm:grid"
+        >
+          <ChevronLeft className="size-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => slide(1)}
+          disabled={!canScroll[1]}
+          aria-label="Scroll certificates right"
+          className="absolute -right-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40 sm:grid"
+        >
+          <ChevronRight className="size-4" />
+        </button>
+        <div
+          ref={trackRef}
+          className="scrollbar-none -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 py-2"
+        >
+          {certificates.map((c) => (
+            <article
+              key={c.name}
+              className="glass-card flex w-[240px] shrink-0 snap-start flex-col rounded-xl p-4"
+            >
+              {c.image ? (
+                <div className="overflow-hidden rounded-lg border border-border bg-background/50">
+                  <img
+                    src={c.image}
+                    alt={`${c.name} certificate`}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <Award className="size-5 text-primary" />
+              )}
+              <h4 className="mt-3 font-display text-sm font-semibold leading-snug">{c.name}</h4>
+              <p className="mt-1 text-xs text-muted-foreground">{c.org}</p>
+              <p className="mt-2 font-mono text-[10px] tracking-wide text-accent uppercase">{c.year}</p>
+              {c.verifyUrl ? (
+                <a
+                  href={c.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                >
+                  Verify certificate <ExternalLink className="size-3.5" />
+                </a>
+              ) : (
+                <span className="mt-3 text-xs text-muted-foreground/70">
+                  Certificate link available on request
+                </span>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
     </Section>
   );

@@ -95,40 +95,64 @@ export function Portfolio() {
 
 
       <h3 id="certificates" className="mt-16 mb-6 text-center font-display text-2xl font-bold">Certificates</h3>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {certificates.map((c) => (
-          <article key={c.name} className="glass-card flex flex-col rounded-2xl p-6">
-            {c.image ? (
-              <div className="overflow-hidden rounded-xl border border-border bg-background/50">
-                <img
-                  src={c.image}
-                  alt={`${c.name} certificate`}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-            ) : (
-              <Award className="size-5 text-primary" />
-            )}
-            <h4 className="mt-4 font-display text-base font-semibold">{c.name}</h4>
-            <p className="mt-1 text-sm text-muted-foreground">{c.org}</p>
-            <p className="mt-3 font-mono text-xs tracking-wide text-accent uppercase">{c.year}</p>
-            {c.verifyUrl ? (
-              <a
-                href={c.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
-              >
-                Verify certificate <ExternalLink className="size-3.5" />
-              </a>
-            ) : (
-              <span className="mt-4 text-xs text-muted-foreground/70">
-                Certificate link available on request
-              </span>
-            )}
-          </article>
-        ))}
+      <div className="relative">
+        <button
+          type="button"
+          aria-label="Scroll certificates left"
+          onClick={() => slide(-1)}
+          className="absolute -left-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary sm:grid"
+        >
+          <ChevronLeft className="size-4" />
+        </button>
+        <button
+          type="button"
+          aria-label="Scroll certificates right"
+          onClick={() => slide(1)}
+          className="absolute -right-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary sm:grid"
+        >
+          <ChevronRight className="size-4" />
+        </button>
+        <div
+          ref={trackRef}
+          className="scrollbar-none -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 py-2"
+        >
+          {certificates.map((c) => (
+            <article
+              key={c.name}
+              className="glass-card flex w-[240px] shrink-0 snap-start flex-col rounded-xl p-4"
+            >
+              {c.image ? (
+                <div className="overflow-hidden rounded-lg border border-border bg-background/50">
+                  <img
+                    src={c.image}
+                    alt={`${c.name} certificate`}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <Award className="size-5 text-primary" />
+              )}
+              <h4 className="mt-3 font-display text-sm font-semibold leading-snug">{c.name}</h4>
+              <p className="mt-1 text-xs text-muted-foreground">{c.org}</p>
+              <p className="mt-2 font-mono text-[10px] tracking-wide text-accent uppercase">{c.year}</p>
+              {c.verifyUrl ? (
+                <a
+                  href={c.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                >
+                  Verify certificate <ExternalLink className="size-3.5" />
+                </a>
+              ) : (
+                <span className="mt-3 text-xs text-muted-foreground/70">
+                  Certificate link available on request
+                </span>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
     </Section>
   );

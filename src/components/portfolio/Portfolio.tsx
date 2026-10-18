@@ -1,4 +1,4 @@
-import { Award, Bot, ExternalLink } from "lucide-react";
+import { Award, Bot, Compass, ExternalLink } from "lucide-react";
 import { Section } from "./Section";
 import webDesignCert from "@/assets/web-design-certificate.jpg.asset.json";
 import frontEndWebDevCert from "@/assets/front-end-web-development-certificate.png.asset.json";

@@ -141,7 +141,7 @@ export function Portfolio() {
           onClick={() => slide(1)}
           disabled={!canScroll[1]}
           aria-label="Scroll certificates right"
-          className="absolute -right-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary sm:grid"
+          className="absolute -right-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40 sm:grid"
         >
           <ChevronRight className="size-4" />
         </button>

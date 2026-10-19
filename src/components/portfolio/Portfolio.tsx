@@ -125,34 +125,44 @@ export function Portfolio() {
       </div>
 
 
-      <h3 id="certificates" className="mt-16 mb-6 text-center font-display text-2xl font-bold">Certificates</h3>
+      <h3 id="certificates" className="mt-16 mb-2 text-center font-display text-2xl font-bold">Certificates</h3>
+      <p className="mb-4 text-center text-xs text-muted-foreground">Swipe or use the arrows to browse</p>
       <div className="relative">
-        <button
-          type="button"
-          onClick={() => slide(-1)}
-          disabled={!canScroll[0]}
-          aria-label="Scroll certificates left"
-          className="absolute -left-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40 sm:grid"
-        >
-          <ChevronLeft className="size-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => slide(1)}
-          disabled={!canScroll[1]}
-          aria-label="Scroll certificates right"
-          className="absolute -right-1 top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card backdrop-blur transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40 sm:grid"
-        >
-          <ChevronRight className="size-4" />
-        </button>
+        <div className="mb-3 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => slide(-1)}
+            disabled={!canScroll[0]}
+            aria-label="Previous certificates"
+            className="grid size-10 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40"
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => slide(1)}
+            disabled={!canScroll[1]}
+            aria-label="Next certificates"
+            className="grid size-10 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40"
+          >
+            <ChevronRight className="size-5" />
+          </button>
+        </div>
         <div
           ref={trackRef}
-          className="scrollbar-none -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 py-2"
+          role="region"
+          aria-label="Certificates slider"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") { e.preventDefault(); slide(1); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); slide(-1); }
+          }}
+          className="scrollbar-none -mx-1 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-1 pt-2 pb-4"
         >
           {certificates.map((c) => (
             <article
               key={c.name}
-              className="glass-card flex w-[240px] shrink-0 snap-start flex-col rounded-xl p-4"
+              className="glass-card flex w-[78%] max-w-[260px] shrink-0 snap-start flex-col rounded-xl p-4 sm:w-[240px]"
             >
               {c.image ? (
                 <div className="overflow-hidden rounded-lg border border-border bg-background/50">
@@ -161,6 +171,8 @@ export function Portfolio() {
                     alt={`${c.name} certificate`}
                     className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
                     loading="lazy"
+                    draggable={false}
+                    onLoad={updateArrows}
                   />
                 </div>
               ) : (

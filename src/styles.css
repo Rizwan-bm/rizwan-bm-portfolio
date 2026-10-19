@@ -74,11 +74,11 @@
 :root,
 .dark {
   --radius: 0.9rem;
-  --navy: oklch(0.22843 0.06382 262.080);
-  --navy-deep: oklch(0.155 0.04 264.776);
+  --navy: oklch(0.245 0.04 263);
+  --navy-deep: oklch(0.175 0.035 265);
   --glow: oklch(0.80547 0.14120 219.189);
   --glass: oklch(0.22843 0.06382 262.080 / 80%);
-  --background: oklch(0.17883 0.04741 264.776);
+  --background: oklch(0.208 0.042 265.755);
   --foreground: oklch(0.95894 0.01946 260.170);
   --card: var(--navy);
   --card-foreground: var(--foreground);

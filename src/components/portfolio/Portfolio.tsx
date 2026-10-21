@@ -109,7 +109,7 @@ export function Portfolio() {
           {projects.map((project) => (
             <article
               key={project.name}
-              className="glass-card relative flex w-[80%] max-w-[380px] shrink-0 snap-start flex-col overflow-hidden rounded-xl p-4 sm:w-[380px]"
+              className="glass-card relative flex w-[80%] max-w-[360px] shrink-0 snap-start flex-col overflow-hidden rounded-xl p-4 sm:w-[360px]"
             >
               <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
               <div className="relative flex min-h-0 flex-1 flex-col">

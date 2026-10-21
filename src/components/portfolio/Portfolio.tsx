@@ -1,6 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
 import { Award, Bot, ChevronLeft, ChevronRight, Compass, Dices, ExternalLink } from "lucide-react";
 import { Section } from "./Section";
+import {
+  carouselArrowClass,
+  carouselTrackClass,
+  useCarouselTrack,
+} from "@/hooks/use-carousel-track";
 import webDesignCert from "@/assets/web-design-certificate.jpg.asset.json";
 import frontEndWebDevCert from "@/assets/front-end-web-development-certificate.png.asset.json";
 import dataScienceCert from "@/assets/data-science-certificate.png.asset.json";
@@ -62,36 +66,8 @@ const projects = [
 ];
 
 export function Portfolio() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [canScroll, setCanScroll] = useState<[boolean, boolean]>([false, true]);
-
-  const updateArrows = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const max = track.scrollWidth - track.clientWidth;
-    setCanScroll([track.scrollLeft > 4, track.scrollLeft < max - 4]);
-  }, []);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    updateArrows();
-    track.addEventListener("scroll", updateArrows, { passive: true });
-    window.addEventListener("resize", updateArrows);
-    return () => {
-      track.removeEventListener("scroll", updateArrows);
-      window.removeEventListener("resize", updateArrows);
-    };
-  }, [updateArrows]);
-
-  const slide = (direction: -1 | 1) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const card = track.querySelector("article");
-    const step = card ? card.clientWidth + 16 : track.clientWidth * 0.8;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.scrollBy({ left: direction * step, behavior: reduced ? "auto" : "smooth" });
-  };
+  const projectsSlider = useCarouselTrack();
+  const certificatesSlider = useCarouselTrack();
 
   return (
     <Section
@@ -101,37 +77,68 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      <div className="mx-auto grid w-full max-w-2xl gap-4 sm:grid-cols-2 lg:max-w-4xl lg:grid-cols-3">
-        {projects.map((project) => (
-          <article key={project.name} className="glass-card relative flex flex-col overflow-hidden rounded-xl p-4">
-            <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
-            <div className="relative flex min-h-0 flex-1 flex-col">
-              <div className="grid size-7 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/40">
-                <project.icon className="size-4" />
+      <div className="relative mx-auto max-w-3xl">
+        <div className="mb-3 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => projectsSlider.slide(-1)}
+            disabled={!projectsSlider.canScroll[0]}
+            aria-label="Previous projects"
+            className={carouselArrowClass}
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => projectsSlider.slide(1)}
+            disabled={!projectsSlider.canScroll[1]}
+            aria-label="Next projects"
+            className={carouselArrowClass}
+          >
+            <ChevronRight className="size-5" />
+          </button>
+        </div>
+        <div
+          ref={projectsSlider.trackRef}
+          role="region"
+          aria-label="Projects slider"
+          tabIndex={0}
+          onKeyDown={projectsSlider.onKeyDown}
+          className={carouselTrackClass}
+        >
+          {projects.map((project) => (
+            <article
+              key={project.name}
+              className="glass-card relative flex w-[80%] max-w-[360px] shrink-0 snap-start flex-col overflow-hidden rounded-xl p-4 sm:w-[360px]"
+            >
+              <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
+              <div className="relative flex min-h-0 flex-1 flex-col">
+                <div className="grid size-7 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/40">
+                  <project.icon className="size-4" />
+                </div>
+                <p className="mt-2 font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
+                <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Project technologies">
+                  {project.tags.map((technology) => (
+                    <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  View live project <ExternalLink className="size-3.5" />
+                </a>
               </div>
-              <p className="mt-2 font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
-              <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Project technologies">
-                {project.tags.map((technology) => (
-                  <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
-                    {technology}
-                  </span>
-                ))}
-              </div>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                View live project <ExternalLink className="size-3.5" />
-              </a>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
-
 
       <h3 id="certificates" className="mt-16 mb-2 text-center font-display text-2xl font-bold">Certificates</h3>
       <p className="mb-4 text-center text-xs text-muted-foreground">Swipe or use the arrows to browse</p>
@@ -139,33 +146,30 @@ export function Portfolio() {
         <div className="mb-3 flex justify-end gap-2">
           <button
             type="button"
-            onClick={() => slide(-1)}
-            disabled={!canScroll[0]}
+            onClick={() => certificatesSlider.slide(-1)}
+            disabled={!certificatesSlider.canScroll[0]}
             aria-label="Previous certificates"
-            className="grid size-10 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40"
+            className={carouselArrowClass}
           >
             <ChevronLeft className="size-5" />
           </button>
           <button
             type="button"
-            onClick={() => slide(1)}
-            disabled={!canScroll[1]}
+            onClick={() => certificatesSlider.slide(1)}
+            disabled={!certificatesSlider.canScroll[1]}
             aria-label="Next certificates"
-            className="grid size-10 place-items-center rounded-full border border-border bg-background/80 text-foreground shadow-card transition-colors hover:border-ring hover:text-primary disabled:pointer-events-none disabled:opacity-40"
+            className={carouselArrowClass}
           >
             <ChevronRight className="size-5" />
           </button>
         </div>
         <div
-          ref={trackRef}
+          ref={certificatesSlider.trackRef}
           role="region"
           aria-label="Certificates slider"
           tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") { e.preventDefault(); slide(1); }
-            if (e.key === "ArrowLeft") { e.preventDefault(); slide(-1); }
-          }}
-          className="scrollbar-none -mx-1 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-1 pt-2 pb-4"
+          onKeyDown={certificatesSlider.onKeyDown}
+          className={carouselTrackClass}
         >
           {certificates.map((c) => (
             <article
@@ -180,7 +184,7 @@ export function Portfolio() {
                     className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
                     loading="lazy"
                     draggable={false}
-                    onLoad={updateArrows}
+                    onLoad={certificatesSlider.updateArrows}
                   />
                 </div>
               ) : (

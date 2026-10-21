@@ -66,7 +66,6 @@ const projects = [
 ];
 
 export function Portfolio() {
-  const projectsSlider = useCarouselTrack();
   const certificatesSlider = useCarouselTrack();
 
   return (
@@ -77,68 +76,40 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      <div className="relative mx-auto max-w-3xl">
-        <div className="mb-3 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => projectsSlider.slide(-1)}
-            disabled={!projectsSlider.canScroll[0]}
-            aria-label="Previous projects"
-            className={carouselArrowClass}
+      <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => (
+          <article
+            key={project.name}
+            className="glass-card relative flex flex-col overflow-hidden rounded-xl p-4"
           >
-            <ChevronLeft className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => projectsSlider.slide(1)}
-            disabled={!projectsSlider.canScroll[1]}
-            aria-label="Next projects"
-            className={carouselArrowClass}
-          >
-            <ChevronRight className="size-5" />
-          </button>
-        </div>
-        <div
-          ref={projectsSlider.trackRef}
-          role="region"
-          aria-label="Projects slider"
-          tabIndex={0}
-          onKeyDown={projectsSlider.onKeyDown}
-          className={carouselTrackClass}
-        >
-          {projects.map((project) => (
-            <article
-              key={project.name}
-              className="glass-card relative flex w-[80%] max-w-[360px] shrink-0 snap-start flex-col overflow-hidden rounded-xl p-4 sm:w-[360px]"
-            >
-              <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
-              <div className="relative flex min-h-0 flex-1 flex-col">
-                <div className="grid size-7 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/40">
-                  <project.icon className="size-4" />
-                </div>
-                <p className="mt-2 font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
-                <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
-                <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Project technologies">
-                  {project.tags.map((technology) => (
-                    <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  View live project <ExternalLink className="size-3.5" />
-                </a>
+            <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
+            <div className="relative flex min-h-0 flex-1 flex-col">
+              <div className="grid size-7 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/40">
+                <project.icon className="size-4" />
               </div>
-            </article>
-          ))}
-        </div>
+              <p className="mt-2 font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
+              <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Project technologies">
+                {project.tags.map((technology) => (
+                  <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
+                    {technology}
+                  </span>
+                ))}
+              </div>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                View live project <ExternalLink className="size-3.5" />
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
+
 
       <h3 id="certificates" className="mt-16 mb-2 text-center font-display text-2xl font-bold">Certificates</h3>
       <p className="mb-4 text-center text-xs text-muted-foreground">Swipe or use the arrows to browse</p>

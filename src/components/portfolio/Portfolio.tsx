@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Award, Bot, ChevronLeft, ChevronRight, Compass, ExternalLink } from "lucide-react";
+import { Award, Bot, ChevronLeft, ChevronRight, Compass, Dices, ExternalLink } from "lucide-react";
 import { Section } from "./Section";
 import webDesignCert from "@/assets/web-design-certificate.jpg.asset.json";
 import frontEndWebDevCert from "@/assets/front-end-web-development-certificate.png.asset.json";
@@ -51,6 +51,14 @@ const projects = [
     tags: ['Web App', 'AI Tools', 'Responsive UI'],
     url: "https://rizwan-bm.github.io/Toolora/",
   },
+  {
+    name: "Dice Battle",
+    category: "Browser Game",
+    icon: Dices,
+    description: "A two-player dice game where players take turns rolling, scores are tracked on screen, and the first to reach 50 points wins.",
+    tags: ['Web App', 'Game', 'Responsive UI'],
+    url: "https://rizwan-bm.github.io/The-Dice-Game/",
+  },
 ];
 
 export function Portfolio() {
@@ -93,7 +101,7 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      <div className="mx-auto grid max-w-2xl gap-4 sm:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-2xl gap-4 sm:grid-cols-2 lg:max-w-4xl lg:grid-cols-3">
         {projects.map((project) => (
           <article key={project.name} className="glass-card relative flex flex-col overflow-hidden rounded-xl p-4">
             <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />

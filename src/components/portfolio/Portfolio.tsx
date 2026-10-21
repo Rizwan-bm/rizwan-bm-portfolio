@@ -77,7 +77,7 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      <div className="relative">
+      <div className="relative mx-auto max-w-3xl">
         <div className="mb-3 flex justify-end gap-2">
           <button
             type="button"

@@ -56,7 +56,7 @@ const projects = [
     url: "https://rizwan-bm.github.io/Toolora/",
   },
   {
-    name: "Dice Battle",
+    name: "The  Dice Game",
     category: "Browser Game",
     icon: Dices,
     description: "A two-player dice game where players take turns rolling, scores are tracked on screen, and the first to reach 50 points wins.",

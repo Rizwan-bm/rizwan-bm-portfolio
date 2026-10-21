@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Award, Bot, ChevronLeft, ChevronRight, Compass, ExternalLink } from "lucide-react";
+import { Award, Bot, ChevronLeft, ChevronRight, Compass, Dices, ExternalLink } from "lucide-react";
 import { Section } from "./Section";
 import webDesignCert from "@/assets/web-design-certificate.jpg.asset.json";
 import frontEndWebDevCert from "@/assets/front-end-web-development-certificate.png.asset.json";
@@ -50,6 +50,14 @@ const projects = [
     description: "A friendly directory that matches whatever you're making with the right AI tool, from writing and design to coding and research.",
     tags: ['Web App', 'AI Tools', 'Responsive UI'],
     url: "https://rizwan-bm.github.io/Toolora/",
+  },
+  {
+    name: "Dice Battle",
+    category: "Browser Game",
+    icon: Dices,
+    description: "A two-player dice game where players take turns rolling, scores are tracked on screen, and the first to reach 50 points wins.",
+    tags: ['Web App', 'Game', 'Responsive UI'],
+    url: "https://rizwan-bm.github.io/The-Dice-Game/",
   },
 ];
 

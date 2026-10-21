@@ -66,7 +66,6 @@ const projects = [
 ];
 
 export function Portfolio() {
-  const projectsSlider = useCarouselTrack();
   const certificatesSlider = useCarouselTrack();
 
   return (

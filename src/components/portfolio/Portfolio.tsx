@@ -106,7 +106,7 @@ export function Portfolio() {
               <p className="mt-2 font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
               <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Project technologies">
+              <div className="mt-2 mb-3 flex flex-wrap gap-1.5" aria-label="Project technologies">
                 {project.tags.map((technology) => (
                   <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
                     {technology}
@@ -117,7 +117,7 @@ export function Portfolio() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 pt-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="mt-auto inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 View live project <ExternalLink className="size-3.5" />
               </a>

@@ -1,4 +1,4 @@
-import { Award, Bot, ChevronLeft, ChevronRight, Compass, Dices, ExternalLink } from "lucide-react";
+import { Award, Bot, Brain, ChevronLeft, ChevronRight, Compass, Dices, ExternalLink, Trophy } from "lucide-react";
 import { Section } from "./Section";
 import {
   carouselArrowClass,
@@ -63,6 +63,22 @@ const projects = [
     tags: ['Web App', 'Game', 'Responsive UI'],
     url: "https://rizwan-bm.github.io/The-Dice-Game/",
   },
+  {
+    name: "Simon Game",
+    category: "Memory Game",
+    icon: Brain,
+    description: "A memory game that plays a growing sequence of colors and asks you to repeat it back, adding one more step at every level.",
+    tags: ['Web App', 'Game', 'Responsive UI'],
+    url: "https://rizwan-bm.github.io/Simon-Game/",
+  },
+  {
+    name: "Cricket Arena",
+    category: "Sports Web App",
+    icon: Trophy,
+    description: "A cricket hub with live-style scorecards, upcoming fixtures, and a player auction arena where you build a franchise squad.",
+    tags: ['Web App', 'Sports', 'Responsive UI'],
+    url: "https://rizwan-bm.github.io/Cricketarena/",
+  },
 ];
 
 export function Portfolio() {
@@ -76,7 +92,7 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
-      <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-4xl auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
           <article
             key={project.name}
@@ -90,7 +106,7 @@ export function Portfolio() {
               <p className="mt-2 font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
               <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Project technologies">
+              <div className="mt-2 mb-3 flex flex-wrap gap-1.5" aria-label="Project technologies">
                 {project.tags.map((technology) => (
                   <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
                     {technology}
@@ -101,7 +117,7 @@ export function Portfolio() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="mt-auto inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 View live project <ExternalLink className="size-3.5" />
               </a>

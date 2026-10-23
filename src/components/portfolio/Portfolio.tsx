@@ -12,6 +12,11 @@ import aiForBeginnersCert from "@/assets/ai-for-beginners.png.asset.json";
 import professionalNetworkingCert from "@/assets/professional-networking-for-career-growth.png.asset.json";
 import cybersecurityAwarenessCert from "@/assets/introduction-to-cybersecurity-awareness.png.asset.json";
 import introModernAICert from "@/assets/introduction-to-modern-ai.jpg.asset.json";
+import thinkbotPreview from "@/assets/thinkbot-preview.png.asset.json";
+import tooloraPreview from "@/assets/toolora-preview.png.asset.json";
+import diceGamePreview from "@/assets/dice-game-preview.png.asset.json";
+import simonGamePreview from "@/assets/simon-game-preview.png.asset.json";
+import cricketArenaPreview from "@/assets/cricket-arena-preview.png.asset.json";
 
 const certificates = [
   {
@@ -43,6 +48,7 @@ const projects = [
     name: "ThinkBot",
     category: "AI Assistant",
     icon: Bot,
+    image: thinkbotPreview.url,
     description: "An intelligent assistant designed to deliver a focused, approachable conversational experience.",
     tags: ['Web App', 'Artificial Intelligence', 'Responsive UI'],
     url: "https://rizwan-bm.github.io/ThinkBot/",
@@ -51,6 +57,7 @@ const projects = [
     name: "Toolora",
     category: "AI Tool Directory",
     icon: Compass,
+    image: tooloraPreview.url,
     description: "A friendly directory that matches whatever you're making with the right AI tool, from writing and design to coding and research.",
     tags: ['Web App', 'AI Tools', 'Responsive UI'],
     url: "https://rizwan-bm.github.io/Toolora/",
@@ -59,6 +66,7 @@ const projects = [
     name: "The  Dice Game",
     category: "Browser Game",
     icon: Dices,
+    image: diceGamePreview.url,
     description: "A two-player dice game where players take turns rolling, scores are tracked on screen, and the first to reach 50 points wins.",
     tags: ['Web App', 'Game', 'Responsive UI'],
     url: "https://rizwan-bm.github.io/The-Dice-Game/",
@@ -67,6 +75,7 @@ const projects = [
     name: "Simon Game",
     category: "Memory Game",
     icon: Brain,
+    image: simonGamePreview.url,
     description: "A memory game that plays a growing sequence of colors and asks you to repeat it back, adding one more step at every level.",
     tags: ['Web App', 'Game', 'Responsive UI'],
     url: "https://rizwan-bm.github.io/Simon-Game/",
@@ -75,6 +84,7 @@ const projects = [
     name: "Cricket Arena",
     category: "Sports Web App",
     icon: Trophy,
+    image: cricketArenaPreview.url,
     description: "A cricket hub with live-style scorecards, upcoming fixtures, and a player auction arena where you build a franchise squad.",
     tags: ['Web App', 'Sports', 'Responsive UI'],
     url: "https://rizwan-bm.github.io/Cricketarena/",
@@ -100,10 +110,21 @@ export function Portfolio() {
           >
             <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
             <div className="relative flex min-h-0 flex-1 flex-col">
-              <div className="grid size-7 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/40">
-                <project.icon className="size-4" />
+              <div className="overflow-hidden rounded-lg border border-border bg-background/50">
+                <img
+                  src={project.image}
+                  alt={`${project.name} preview`}
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                  draggable={false}
+                />
               </div>
-              <p className="mt-2 font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
+              <div className="mt-2 flex items-center gap-1.5">
+                <span className="grid size-5 place-items-center rounded bg-primary/15 text-primary ring-1 ring-primary/40">
+                  <project.icon className="size-3" />
+                </span>
+                <p className="font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
+              </div>
               <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
               <div className="mt-2 mb-3 flex flex-wrap gap-1.5" aria-label="Project technologies">

@@ -110,10 +110,21 @@ export function Portfolio() {
           >
             <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
             <div className="relative flex min-h-0 flex-1 flex-col">
-              <div className="grid size-7 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/40">
-                <project.icon className="size-4" />
+              <div className="overflow-hidden rounded-lg border border-border bg-background/50">
+                <img
+                  src={project.image}
+                  alt={`${project.name} preview`}
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                  draggable={false}
+                />
               </div>
-              <p className="mt-2 font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
+              <div className="mt-2 flex items-center gap-1.5">
+                <span className="grid size-5 place-items-center rounded bg-primary/15 text-primary ring-1 ring-primary/40">
+                  <project.icon className="size-3" />
+                </span>
+                <p className="font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
+              </div>
               <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
               <div className="mt-2 mb-3 flex flex-wrap gap-1.5" aria-label="Project technologies">

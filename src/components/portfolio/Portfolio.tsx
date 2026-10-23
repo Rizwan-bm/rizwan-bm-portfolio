@@ -1,4 +1,4 @@
-import { Award, Bot, ChevronLeft, ChevronRight, Compass, Dices, ExternalLink } from "lucide-react";
+import { Award, Bot, Brain, ChevronLeft, ChevronRight, Compass, Dices, ExternalLink, Trophy } from "lucide-react";
 import { Section } from "./Section";
 import {
   carouselArrowClass,

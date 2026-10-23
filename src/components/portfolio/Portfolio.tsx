@@ -63,6 +63,22 @@ const projects = [
     tags: ['Web App', 'Game', 'Responsive UI'],
     url: "https://rizwan-bm.github.io/The-Dice-Game/",
   },
+  {
+    name: "Simon Game",
+    category: "Memory Game",
+    icon: Brain,
+    description: "A memory game that plays a growing sequence of colors and asks you to repeat it back, adding one more step at every level.",
+    tags: ['Web App', 'Game', 'Responsive UI'],
+    url: "https://rizwan-bm.github.io/Simon-Game/",
+  },
+  {
+    name: "Cricket Arena",
+    category: "Sports Web App",
+    icon: Trophy,
+    description: "A cricket hub with live-style scorecards, upcoming fixtures, and a player auction arena where you build a franchise squad.",
+    tags: ['Web App', 'Sports', 'Responsive UI'],
+    url: "https://rizwan-bm.github.io/Cricketarena/",
+  },
 ];
 
 export function Portfolio() {

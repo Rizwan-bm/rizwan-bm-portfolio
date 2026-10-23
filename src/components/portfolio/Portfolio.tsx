@@ -12,6 +12,11 @@ import aiForBeginnersCert from "@/assets/ai-for-beginners.png.asset.json";
 import professionalNetworkingCert from "@/assets/professional-networking-for-career-growth.png.asset.json";
 import cybersecurityAwarenessCert from "@/assets/introduction-to-cybersecurity-awareness.png.asset.json";
 import introModernAICert from "@/assets/introduction-to-modern-ai.jpg.asset.json";
+import thinkbotPreview from "@/assets/thinkbot-preview.png.asset.json";
+import tooloraPreview from "@/assets/toolora-preview.png.asset.json";
+import diceGamePreview from "@/assets/dice-game-preview.png.asset.json";
+import simonGamePreview from "@/assets/simon-game-preview.png.asset.json";
+import cricketArenaPreview from "@/assets/cricket-arena-preview.png.asset.json";
 
 const certificates = [
   {

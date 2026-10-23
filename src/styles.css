@@ -8,6 +8,8 @@
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --shadow-soft: 0 8px 24px oklch(0.03 0.02 265 / 55%);
+
 }
 
 /*
@@ -69,6 +71,18 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-card-surface: var(--card-surface);
+  --color-card-surface-hi: var(--card-surface-hi);
+  --color-card-line: var(--card-line);
+  --color-card-line-strong: var(--card-line-strong);
+  --color-thumb-surface: var(--thumb-surface);
+  --color-tag-surface: var(--tag-surface);
+  --color-tag-line: var(--tag-line);
+  --color-tag-text: var(--tag-text);
+  --color-desc-text: var(--desc-text);
+  --color-dot-surface: var(--dot-surface);
+  --color-arrow-surface: var(--arrow-surface);
+
 }
 
 :root,
@@ -110,6 +124,20 @@
   --grid-line: oklch(0.80547 0.14120 219.189 / 7%);
   --shadow-card: 0 8px 28px -14px oklch(0.08 0.03 264 / 70%);
   --shadow-glow: 0 0 0 1px oklch(0.80547 0.14120 219.189 / 16%), 0 16px 42px -22px oklch(0.80547 0.14120 219.189 / 32%);
+  /* Card style: deep slate-navy surfaces with cyan contour and glow. */
+  --card-surface: oklch(0.19904 0.03379 258.28);
+  --card-surface-hi: oklch(0.21681 0.03961 258.28);
+  --card-line: oklch(0.27361 0.04705 255.37);
+  --card-line-strong: oklch(0.32380 0.05650 253.39);
+  --thumb-surface: oklch(0.13349 0.01521 259.32);
+  --tag-surface: oklch(0.22941 0.04142 257.79);
+  --tag-line: oklch(0.30573 0.05397 255.49);
+  --tag-text: oklch(0.71067 0.03511 256.79);
+  --desc-text: oklch(0.65190 0.04016 250.92);
+  --dot-surface: oklch(0.25006 0.04737 256.65);
+  --arrow-surface: oklch(0.21846 0.04175 252.71);
+  --shadow-card-hover: 0 0 18px oklch(0.80547 0.14120 219.189 / 15%);
+
   --sidebar: var(--navy-deep);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -184,7 +212,52 @@
   }
 }
 
+@utility portfolio-card {
+  background: linear-gradient(165deg, var(--card-surface-hi), var(--card-surface) 62%);
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: oklch(0.80547 0.14120 219.189 / 33%);
+    box-shadow: var(--shadow-soft), var(--shadow-card-hover);
+  }
+}
+
+@utility portfolio-thumb {
+  background: var(--thumb-surface);
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+@utility portfolio-tag {
+  background: var(--tag-surface);
+  border: 1px solid var(--tag-line);
+  border-radius: 6px;
+  padding: 0.15rem 0.55rem;
+  color: var(--tag-text);
+}
+
+@utility section-rule {
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    oklch(0.80547 0.14120 219.189 / 45%) 22%,
+    var(--card-line) 65%,
+    transparent 100%
+  );
+}
+
 @utility tech-grid {
+
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);

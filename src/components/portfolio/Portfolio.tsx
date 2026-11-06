@@ -2,6 +2,8 @@ import { Award, Bot, Brain, ChevronLeft, ChevronRight, Compass, Dices, ExternalL
 import { Section } from "./Section";
 import {
   carouselArrowClass,
+  carouselDotActiveClass,
+  carouselDotClass,
   carouselTrackClass,
   useCarouselTrack,
 } from "@/hooks/use-carousel-track";
@@ -102,15 +104,15 @@ export function Portfolio() {
       description="A selection of digital products I have designed and built."
       className="pt-8 md:pt-10"
     >
+      <div aria-hidden className="section-rule mx-auto mb-6 max-w-4xl" />
       <div className="mx-auto grid max-w-4xl auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
           <article
             key={project.name}
-            className="glass-card relative flex flex-col overflow-hidden rounded-xl p-4"
+            className="portfolio-card relative flex flex-col overflow-hidden p-4"
           >
-            <div aria-hidden className="tech-grid absolute inset-0 opacity-40" />
             <div className="relative flex min-h-0 flex-1 flex-col">
-              <div className="overflow-hidden rounded-lg border border-border bg-background/50">
+              <div className="portfolio-thumb">
                 <img
                   src={project.image}
                   alt={`${project.name} preview`}
@@ -126,10 +128,10 @@ export function Portfolio() {
                 <p className="font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
               </div>
               <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-desc-text">{project.description}</p>
               <div className="mt-2 mb-3 flex flex-wrap gap-1.5" aria-label="Project technologies">
                 {project.tags.map((technology) => (
-                  <span key={technology} className="rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
+                  <span key={technology} className="portfolio-tag font-mono text-[9px]">
                     {technology}
                   </span>
                 ))}
@@ -151,26 +153,7 @@ export function Portfolio() {
       <h3 id="certificates" className="mt-16 mb-2 text-center font-display text-2xl font-bold">Certificates</h3>
       <p className="mb-4 text-center text-xs text-muted-foreground">Swipe or use the arrows to browse</p>
       <div className="relative">
-        <div className="mb-3 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => certificatesSlider.slide(-1)}
-            disabled={!certificatesSlider.canScroll[0]}
-            aria-label="Previous certificates"
-            className={carouselArrowClass}
-          >
-            <ChevronLeft className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => certificatesSlider.slide(1)}
-            disabled={!certificatesSlider.canScroll[1]}
-            aria-label="Next certificates"
-            className={carouselArrowClass}
-          >
-            <ChevronRight className="size-5" />
-          </button>
-        </div>
+        <div aria-hidden className="section-rule mb-4" />
         <div
           ref={certificatesSlider.trackRef}
           role="region"
@@ -182,10 +165,10 @@ export function Portfolio() {
           {certificates.map((c) => (
             <article
               key={c.name}
-              className="glass-card flex w-[78%] max-w-[260px] shrink-0 snap-start flex-col rounded-xl p-4 sm:w-[240px]"
+              className="portfolio-card flex w-[78%] max-w-[260px] shrink-0 snap-start flex-col rounded-xl p-4 sm:w-[240px]"
             >
               {c.image ? (
-                <div className="overflow-hidden rounded-lg border border-border bg-background/50">
+                <div className="portfolio-thumb">
                   <img
                     src={c.image}
                     alt={`${c.name} certificate`}
@@ -217,6 +200,31 @@ export function Portfolio() {
               )}
             </article>
           ))}
+        </div>
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => certificatesSlider.slide(-1)}
+            disabled={!certificatesSlider.canScroll[0]}
+            aria-label="Previous certificates"
+            className={carouselArrowClass}
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <div className="flex items-center gap-1.5" aria-hidden>
+            {certificates.map((c, i) => (
+              <button key={c.name} type="button" tabIndex={-1} onClick={() => certificatesSlider.goTo(i)} className={i === certificatesSlider.active ? carouselDotActiveClass : carouselDotClass} />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => certificatesSlider.slide(1)}
+            disabled={!certificatesSlider.canScroll[1]}
+            aria-label="Next certificates"
+            className={carouselArrowClass}
+          >
+            <ChevronRight className="size-5" />
+          </button>
         </div>
       </div>
     </Section>

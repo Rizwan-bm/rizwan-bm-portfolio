@@ -22,7 +22,7 @@ export function useCarouselTrack(itemSelector = "article") {
     setCanScroll([track.scrollLeft > 4, track.scrollLeft < max - 4]);
     const cards = track.querySelectorAll<HTMLElement>(itemSelector);
     if (cards.length) {
-      const step = cards[0].clientWidth + GAP;
+      const step = (cards[0]?.clientWidth ?? 0) + GAP || 1;
       setActive(Math.min(cards.length - 1, Math.max(0, Math.round(track.scrollLeft / step))));
     }
   }, [itemSelector]);

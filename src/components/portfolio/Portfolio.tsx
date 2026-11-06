@@ -95,6 +95,7 @@ const projects = [
 
 export function Portfolio() {
   const certificatesSlider = useCarouselTrack();
+  const projectsSlider = useCarouselTrack();
 
   return (
     <Section
@@ -105,48 +106,90 @@ export function Portfolio() {
       className="pt-8 md:pt-10"
     >
       <div aria-hidden className="section-rule mx-auto mb-6 max-w-4xl" />
-      <div className="mx-auto grid max-w-4xl auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <article
-            key={project.name}
-            className="portfolio-card relative flex flex-col overflow-hidden p-4"
-          >
-            <div className="relative flex min-h-0 flex-1 flex-col">
-              <div className="portfolio-thumb">
-                <img
-                  src={project.image}
-                  alt={`${project.name} preview`}
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105"
-                  loading="lazy"
-                  draggable={false}
-                />
-              </div>
-              <div className="mt-2 flex items-center gap-1.5">
-                <span className="grid size-5 place-items-center rounded bg-primary/15 text-primary ring-1 ring-primary/40">
-                  <project.icon className="size-3" />
-                </span>
-                <p className="font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
-              </div>
-              <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-desc-text">{project.description}</p>
-              <div className="mt-2 mb-3 flex flex-wrap gap-1.5" aria-label="Project technologies">
-                {project.tags.map((technology) => (
-                  <span key={technology} className="portfolio-tag font-mono text-[9px]">
-                    {technology}
+      <p className="mb-4 text-center text-xs text-muted-foreground">Swipe or use the arrows to browse</p>
+      <div className="relative">
+        <div
+          ref={projectsSlider.trackRef}
+          role="region"
+          aria-label="Projects slider"
+          tabIndex={0}
+          onKeyDown={projectsSlider.onKeyDown}
+          className={carouselTrackClass}
+        >
+          {projects.map((project) => (
+            <article
+              key={project.name}
+              className="portfolio-card relative flex w-[80%] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden p-4 sm:w-[280px]"
+            >
+              <div className="relative flex min-h-0 flex-1 flex-col">
+                <div className="portfolio-thumb">
+                  <img
+                    src={project.image}
+                    alt={`${project.name} preview`}
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105"
+                    loading="lazy"
+                    draggable={false}
+                    onLoad={projectsSlider.updateArrows}
+                  />
+                </div>
+                <div className="mt-2 flex items-center gap-1.5">
+                  <span className="grid size-5 place-items-center rounded bg-primary/15 text-primary ring-1 ring-primary/40">
+                    <project.icon className="size-3" />
                   </span>
-                ))}
+                  <p className="font-mono text-[10px] tracking-widest text-accent uppercase">{project.category}</p>
+                </div>
+                <h3 className="mt-1 font-display text-base font-bold">{project.name}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-desc-text">{project.description}</p>
+                <div className="mt-2 mb-3 flex flex-wrap gap-1.5" aria-label="Project technologies">
+                  {project.tags.map((technology) => (
+                    <span key={technology} className="portfolio-tag font-mono text-[9px]">
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  View live project <ExternalLink className="size-3.5" />
+                </a>
               </div>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                View live project <ExternalLink className="size-3.5" />
-              </a>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => projectsSlider.slide(-1)}
+            disabled={!projectsSlider.canScroll[0]}
+            aria-label="Previous projects"
+            className={carouselArrowClass}
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <div className="flex items-center gap-1.5" aria-hidden>
+            {projects.map((p, i) => (
+              <button
+                key={p.name}
+                type="button"
+                tabIndex={-1}
+                onClick={() => projectsSlider.goTo(i)}
+                className={i === projectsSlider.active ? carouselDotActiveClass : carouselDotClass}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => projectsSlider.slide(1)}
+            disabled={!projectsSlider.canScroll[1]}
+            aria-label="Next projects"
+            className={carouselArrowClass}
+          >
+            <ChevronRight className="size-5" />
+          </button>
+        </div>
       </div>
 
 

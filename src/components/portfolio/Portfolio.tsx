@@ -95,6 +95,7 @@ const projects = [
 
 export function Portfolio() {
   const certificatesSlider = useCarouselTrack();
+  const projectsSlider = useCarouselTrack();
 
   return (
     <Section

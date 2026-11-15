@@ -151,7 +151,7 @@ export function Portfolio() {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-auto inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="mt-auto inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 active:bg-press-sink active:text-press-sink-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   View live project <ExternalLink className="size-3.5" />
                 </a>
@@ -232,7 +232,7 @@ export function Portfolio() {
                   href={c.verifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline active:text-foreground"
                 >
                   Verify certificate <ExternalLink className="size-3.5" />
                 </a>

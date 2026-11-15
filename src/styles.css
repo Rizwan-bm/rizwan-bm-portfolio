@@ -82,6 +82,11 @@
   --color-desc-text: var(--desc-text);
   --color-dot-surface: var(--dot-surface);
   --color-arrow-surface: var(--arrow-surface);
+  --color-press-fill: var(--press-fill);
+  --color-press-fill-foreground: var(--press-fill-foreground);
+  --color-press-sink: var(--press-sink);
+  --color-press-sink-foreground: var(--press-sink-foreground);
+  --color-press-tint: var(--press-tint);
 
 }
 
@@ -138,6 +143,13 @@
   --arrow-surface: oklch(0.21846 0.04175 252.71);
   --shadow-card-hover: 0 0 18px oklch(0.80547 0.14120 219.189 / 15%);
 
+  /* Pressed state: the colour a control flashes to while it is being held. */
+  --press-fill: var(--glow);
+  --press-fill-foreground: var(--background);
+  --press-sink: oklch(0.16882 0.03418 264.12);
+  --press-sink-foreground: var(--glow);
+  --press-tint: oklch(0.80547 0.14120 219.189 / 24%);
+
   --sidebar: var(--navy-deep);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -158,6 +170,17 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     color-scheme: dark;
+  }
+
+  /*
+   * Tapped controls flash to their pressed colour instead of the browser's
+   * grey tap box, and stay pressable on touch devices.
+   */
+  a,
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
   }
 
   :focus-visible {

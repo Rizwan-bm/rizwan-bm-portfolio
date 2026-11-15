@@ -42,13 +42,13 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li className="flex items-center gap-2">
               <Mail className="size-4 text-primary" />
-              <a href="mailto:bm.rizwan.it@gmail.com" className="hover:text-primary">
+              <a href="mailto:bm.rizwan.it@gmail.com" className="hover:text-primary active:text-foreground">
                 bm.rizwan.it@gmail.com
               </a>
             </li>
             <li className="flex items-center gap-2">
               <Phone className="size-4 text-primary" />
-              <a href="tel:+94767312298" className="hover:text-primary">
+              <a href="tel:+94767312298" className="hover:text-primary active:text-foreground">
                 +94 (76) 731 2298
               </a>
             </li>
@@ -57,13 +57,13 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <Linkedin className="size-4 text-primary" />
-              <a href="https://www.linkedin.com/in/bm-rizwan" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+              <a href="https://www.linkedin.com/in/bm-rizwan" target="_blank" rel="noopener noreferrer" className="hover:text-primary active:text-foreground">
                 linkedin.com/in/bm-rizwan
               </a>
             </li>
             <li className="flex items-center gap-2">
               <Github className="size-4 text-primary" />
-              <a href="https://github.com/Rizwan-bm" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+              <a href="https://github.com/Rizwan-bm" target="_blank" rel="noopener noreferrer" className="hover:text-primary active:text-foreground">
                 github.com/Rizwan-bm
               </a>
             </li>

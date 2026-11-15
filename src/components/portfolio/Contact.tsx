@@ -95,7 +95,7 @@ export function Contact() {
                       href={d.href}
                       target={d.external ? "_blank" : undefined}
                       rel={d.external ? "noopener noreferrer" : undefined}
-                      className="mt-1 block truncate font-medium transition-colors hover:text-primary"
+                      className="mt-1 block truncate font-medium transition-colors hover:text-primary active:text-foreground"
                     >
                       {d.value}
                     </a>

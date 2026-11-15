@@ -92,8 +92,10 @@ export const carouselTrackClass =
   "scrollbar-none -mx-1 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-1 pt-2 pb-2";
 
 export const carouselArrowClass =
-  "grid size-10 place-items-center rounded-full border border-card-line bg-arrow-surface text-accent shadow-soft transition-colors hover:border-card-line-strong hover:text-primary disabled:pointer-events-none disabled:opacity-40";
+  "grid size-10 place-items-center rounded-full border border-card-line bg-arrow-surface text-accent shadow-soft transition-colors hover:border-card-line-strong hover:text-primary active:border-press-fill active:bg-press-fill active:text-press-fill-foreground disabled:pointer-events-none disabled:opacity-40";
 
-export const carouselDotClass = "size-2 rounded-full bg-dot-surface transition-all duration-300";
+export const carouselDotClass =
+  "size-2 rounded-full bg-dot-surface transition-all duration-300 active:bg-press-fill";
 
-export const carouselDotActiveClass = "h-2 w-6 rounded-full bg-accent transition-all duration-300";
+export const carouselDotActiveClass =
+  "h-2 w-6 rounded-full bg-accent transition-all duration-300 active:bg-foreground";

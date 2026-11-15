@@ -26,7 +26,10 @@ export function Footer() {
           <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-muted-foreground">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="transition-colors hover:text-primary">
+                <a
+                  href={l.href}
+                  className="transition-colors hover:text-primary active:text-press-fill-foreground"
+                >
                   {l.label}
                 </a>
               </li>

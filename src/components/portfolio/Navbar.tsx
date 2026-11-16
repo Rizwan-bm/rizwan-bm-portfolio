@@ -75,7 +75,7 @@ export function Navbar() {
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
                     "nav-link rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground active:bg-press-tint active:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                    isActive && "text-foreground",
+                    isActive && "bg-primary/10 text-primary",
                   )}
                 >
                   {l.label}

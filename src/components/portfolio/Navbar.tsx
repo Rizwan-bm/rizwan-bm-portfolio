@@ -75,7 +75,7 @@ export function Navbar() {
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
                     "nav-link rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground active:bg-press-tint active:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                    isActive && "text-foreground",
+                    isActive && "bg-primary/10 text-primary",
                   )}
                 >
                   {l.label}
@@ -110,17 +110,24 @@ export function Navbar() {
       {open && (
         <div className="border-t border-border bg-background/95 px-5 py-4 backdrop-blur-xl lg:hidden">
           <ul className="grid gap-1">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground active:bg-press-tint active:text-foreground"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
+            {links.map((l) => {
+              const isActive = active === l.href.slice(1);
+              return (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={cn(
+                      "block rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground active:bg-press-tint active:text-foreground",
+                      isActive && "bg-primary/10 text-primary",
+                    )}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Button asChild variant="outline" size="sm">

@@ -1,4 +1,5 @@
-import { ArrowRight, Compass, Users, Wrench } from "lucide-react";
+import { ArrowRight, Briefcase, CalendarDays, Check, Compass, ExternalLink, Users, Wrench } from "lucide-react";
+import jobSimulationCertificate from "@/assets/commonwealth-bank-software-engineering-job-simulation.pdf.asset.json";
 import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
 
@@ -6,6 +7,13 @@ const points = [
   { icon: Wrench, title: "Developing Skills", text: "Practising daily with modern web and backend technologies." },
   { icon: Users, title: "Team Collaboration", text: "Eager to learn from experienced engineers and contribute." },
   { icon: Compass, title: "Seeking Opportunities", text: "Open to internships and junior engineering roles." },
+];
+
+const simulationTasks = [
+  "Create a Website",
+  "Financial Cybersecurity",
+  "Stylize your Website",
+  "Write a Web Hosting Proposal",
 ];
 
 export function Career() {
@@ -26,6 +34,41 @@ export function Career() {
           </article>
         ))}
       </div>
+
+      <article className="portfolio-card mt-8 p-6 sm:p-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+                <Briefcase className="size-5" />
+              </span>
+              <div>
+                <p className="font-mono text-xs tracking-[0.2em] text-primary uppercase">Job simulation</p>
+                <p className="mt-1 text-sm text-muted-foreground">Commonwealth Bank · Forage</p>
+              </div>
+            </div>
+            <h3 className="mt-5 font-display text-xl font-bold sm:text-2xl">
+              Introduction to Software Engineering Job Simulation
+            </h3>
+            <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+              <CalendarDays className="size-4 text-primary" /> Completed December 17, 2026
+            </p>
+            <ul className="mt-5 grid gap-2 text-sm text-desc-text sm:grid-cols-2">
+              {simulationTasks.map((task) => (
+                <li key={task} className="flex items-center gap-2">
+                  <Check className="size-4 shrink-0 text-accent" /> {task}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Button asChild variant="outline" className="shrink-0 rounded-full">
+            <a href={jobSimulationCertificate.url} target="_blank" rel="noreferrer">
+              View certificate <ExternalLink />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+        </div>
+      </article>
 
       <div className="glass-card mt-10 flex flex-wrap items-center justify-between gap-6 rounded-3xl p-8">
         <div>

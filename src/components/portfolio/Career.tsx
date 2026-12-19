@@ -1,5 +1,6 @@
 import { ArrowRight, Briefcase, CalendarDays, Check, Compass, ExternalLink, Users, Wrench } from "lucide-react";
 import certificateImage from "@/assets/commonwealth-job-simulation-certificate.jpeg.asset.json";
+import hpeCertificateImage from "@/assets/hpe-software-engineering-certificate.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
 
@@ -14,6 +15,13 @@ const simulationTasks = [
   "Financial Cybersecurity",
   "Stylize your Website",
   "Write a Web Hosting Proposal",
+];
+
+const hpeSimulationTasks = [
+  "Create a Proposal for a RESTful Web Service",
+  "Build a Basic RESTful Web Service",
+  "Implement the Ability to Upload Data",
+  "Create Unit Tests",
 ];
 
 export function Career() {
@@ -73,6 +81,51 @@ export function Career() {
           </div>
           <Button asChild variant="outline" className="shrink-0 rounded-full">
             <a href="https://www.theforage.com/completion-certificates/2sNmYuurxgpFYawco/wJMjCSKFhuj97x6F3_2sNmYuurxgpFYawco_6b22bcc665e16327b53e3d5d_1797522595660_completion_certificate.pdf" target="_blank" rel="noreferrer">
+              View certificate <ExternalLink />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+        </div>
+      </article>
+
+      <article className="portfolio-card mt-8 p-6 sm:p-8">
+        <div className="portfolio-thumb mb-6 mx-auto max-w-xl overflow-hidden rounded-xl">
+          <img
+            src={hpeCertificateImage.url}
+            alt="B M Rizwan’s HPE Software Engineering Job Simulation certificate"
+            loading="lazy"
+            width={1086}
+            height={768}
+            className="h-auto w-full object-contain"
+          />
+        </div>
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+                <Briefcase className="size-5" />
+              </span>
+              <div>
+                <p className="font-mono text-xs tracking-[0.2em] text-primary uppercase">Job simulation</p>
+                <p className="mt-1 text-sm text-muted-foreground">HPE · Forage</p>
+              </div>
+            </div>
+            <h3 className="mt-5 font-display text-xl font-bold sm:text-2xl">
+              Software Engineering Job Simulation
+            </h3>
+            <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+              <CalendarDays className="size-4 text-primary" /> Completed December 18, 2026
+            </p>
+            <ul className="mt-5 grid gap-2 text-sm text-desc-text sm:grid-cols-2">
+              {hpeSimulationTasks.map((task) => (
+                <li key={task} className="flex items-center gap-2">
+                  <Check className="size-4 shrink-0 text-accent" /> {task}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Button asChild variant="outline" className="shrink-0 rounded-full">
+            <a href="https://www.theforage.com/completion-certificates/fgHAi6dLhpRsGKyyN/da2T3WZCbMAJD7bNB_fgHAi6dLhpRsGKyyN_6b22bcc665e16327b53e3d5d_1797609889032_completion_certificate.pdf" target="_blank" rel="noreferrer">
               View certificate <ExternalLink />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>

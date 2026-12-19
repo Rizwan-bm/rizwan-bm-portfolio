@@ -1,5 +1,4 @@
 import { ArrowRight, Briefcase, CalendarDays, Check, Compass, ExternalLink, Users, Wrench } from "lucide-react";
-import jobSimulationCertificate from "@/assets/commonwealth-bank-software-engineering-job-simulation.pdf.asset.json";
 import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
 
@@ -62,7 +61,7 @@ export function Career() {
             </ul>
           </div>
           <Button asChild variant="outline" className="shrink-0 rounded-full">
-            <a href={jobSimulationCertificate.url} target="_blank" rel="noreferrer">
+            <a href="https://www.theforage.com/completion-certificates/2sNmYuurxgpFYawco/wJMjCSKFhuj97x6F3_2sNmYuurxgpFYawco_6b22bcc665e16327b53e3d5d_1797522595660_completion_certificate.pdf" target="_blank" rel="noreferrer">
               View certificate <ExternalLink />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>

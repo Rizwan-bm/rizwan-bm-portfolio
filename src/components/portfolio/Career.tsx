@@ -1,4 +1,5 @@
 import { ArrowRight, Briefcase, CalendarDays, Check, Compass, ExternalLink, Users, Wrench } from "lucide-react";
+import certificateImage from "@/assets/commonwealth-job-simulation-certificate.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
 
@@ -35,6 +36,16 @@ export function Career() {
       </div>
 
       <article className="portfolio-card mt-8 p-6 sm:p-8">
+        <div className="portfolio-thumb mb-6 mx-auto max-w-xl overflow-hidden rounded-xl">
+          <img
+            src={certificateImage.url}
+            alt="B M Rizwan’s Commonwealth Bank Introduction to Software Engineering Job Simulation certificate"
+            loading="lazy"
+            width={1031}
+            height={768}
+            className="h-auto w-full object-contain"
+          />
+        </div>
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-3">

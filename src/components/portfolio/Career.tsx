@@ -52,7 +52,7 @@ export function Career() {
             loading="lazy"
             width={1031}
             height={768}
-            className="h-36 w-full object-contain"
+            className="h-auto w-full object-contain"
           />
         </div>
         <div className="flex flex-1 flex-col gap-4">
@@ -97,7 +97,7 @@ export function Career() {
             loading="lazy"
             width={1086}
             height={768}
-            className="h-36 w-full object-contain"
+            className="h-auto w-full object-contain"
           />
         </div>
         <div className="flex flex-1 flex-col gap-4">

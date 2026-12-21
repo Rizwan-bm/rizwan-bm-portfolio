@@ -43,16 +43,16 @@ export function Career() {
         ))}
       </div>
 
-      <div className="mx-auto mt-8 grid max-w-3xl items-stretch gap-4 sm:grid-cols-2">
+      <div className="mx-auto mt-8 grid max-w-3xl auto-rows-fr items-stretch gap-4 sm:grid-cols-2">
       <article className="portfolio-card flex min-w-0 flex-col p-4">
-        <div className="portfolio-thumb mb-4 overflow-hidden rounded-lg">
+        <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
           <img
             src={certificateImage.url}
             alt="B M Rizwan’s Commonwealth Bank Introduction to Software Engineering Job Simulation certificate"
             loading="lazy"
             width={1920}
             height={1359}
-            className="h-auto w-full object-contain"
+            className="h-full w-full object-contain"
           />
         </div>
         <div className="flex flex-1 flex-col gap-4">
@@ -90,14 +90,14 @@ export function Career() {
       </article>
 
       <article className="portfolio-card flex min-w-0 flex-col p-4">
-        <div className="portfolio-thumb mb-4 overflow-hidden rounded-lg">
+        <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
           <img
             src={hpeCertificateImage.url}
             alt="B M Rizwan’s HPE Software Engineering Job Simulation certificate"
             loading="lazy"
             width={1086}
             height={768}
-            className="h-auto w-full object-contain"
+            className="h-full w-full object-contain"
           />
         </div>
         <div className="flex flex-1 flex-col gap-4">

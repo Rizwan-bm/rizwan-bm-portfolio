@@ -1,5 +1,5 @@
 import { ArrowRight, Briefcase, CalendarDays, Check, Compass, ExternalLink, Users, Wrench } from "lucide-react";
-import certificateImage from "@/assets/commonwealth-job-simulation-certificate.jpeg.asset.json";
+import certificateImage from "@/assets/commonwealth-career-certificate.jpg.asset.json";
 import hpeCertificateImage from "@/assets/hpe-software-engineering-certificate.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
@@ -50,8 +50,8 @@ export function Career() {
             src={certificateImage.url}
             alt="B M Rizwan’s Commonwealth Bank Introduction to Software Engineering Job Simulation certificate"
             loading="lazy"
-            width={1031}
-            height={768}
+            width={1920}
+            height={1359}
             className="h-auto w-full object-contain"
           />
         </div>

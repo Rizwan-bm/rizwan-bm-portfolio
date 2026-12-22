@@ -114,12 +114,12 @@ export function Portfolio() {
           aria-label="Projects slider"
           tabIndex={0}
           onKeyDown={projectsSlider.onKeyDown}
-          className={carouselTrackClass}
+          className={`${carouselTrackClass} lg:auto-cols-[calc((100%_-_3rem)/4)]`}
         >
           {projects.map((project) => (
             <article
               key={project.name}
-              className="portfolio-card relative flex w-[80%] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden p-4 sm:w-[280px]"
+              className="portfolio-card relative flex min-w-0 snap-start flex-col overflow-hidden p-4"
             >
               <div className="relative flex min-h-0 flex-1 flex-col">
                 <div className="portfolio-thumb">
@@ -203,12 +203,12 @@ export function Portfolio() {
           aria-label="Certificates slider"
           tabIndex={0}
           onKeyDown={certificatesSlider.onKeyDown}
-          className={carouselTrackClass}
+          className={`${carouselTrackClass} lg:auto-cols-[calc((100%_-_3rem)/4)]`}
         >
           {certificates.map((c) => (
             <article
               key={c.name}
-              className="portfolio-card flex w-[78%] max-w-[260px] shrink-0 snap-start flex-col rounded-xl p-4 sm:w-[240px]"
+              className="portfolio-card flex min-w-0 snap-start flex-col rounded-xl p-4"
             >
               {c.image ? (
                 <div className="portfolio-thumb">

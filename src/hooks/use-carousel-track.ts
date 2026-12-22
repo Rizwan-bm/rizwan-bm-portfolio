@@ -22,7 +22,7 @@ export function useCarouselTrack(itemSelector = "article") {
     setCanScroll([track.scrollLeft > 4, track.scrollLeft < max - 4]);
     const cards = track.querySelectorAll<HTMLElement>(itemSelector);
     if (cards.length) {
-      const step = (cards[0]?.clientWidth ?? 0) + GAP || 1;
+      const step = (cards[0]?.getBoundingClientRect().width ?? 0) + GAP || 1;
       const atEnd = track.scrollLeft >= max - 4;
       setActive(
         atEnd
@@ -37,10 +37,11 @@ export function useCarouselTrack(itemSelector = "article") {
     if (!track) return;
     updateArrows();
     track.addEventListener("scroll", updateArrows, { passive: true });
-    window.addEventListener("resize", updateArrows);
+    const observer = new ResizeObserver(updateArrows);
+    observer.observe(track);
     return () => {
       track.removeEventListener("scroll", updateArrows);
-      window.removeEventListener("resize", updateArrows);
+      observer.disconnect();
     };
   }, [updateArrows]);
 
@@ -49,7 +50,7 @@ export function useCarouselTrack(itemSelector = "article") {
       const track = trackRef.current;
       if (!track) return;
       const card = track.querySelector<HTMLElement>(itemSelector);
-      const step = card ? card.clientWidth + GAP : track.clientWidth * 0.8;
+      const step = card ? card.getBoundingClientRect().width + GAP : track.clientWidth;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       track.scrollBy({ left: direction * step, behavior: reduced ? "auto" : "smooth" });
     },
@@ -89,7 +90,7 @@ export function useCarouselTrack(itemSelector = "article") {
 }
 
 export const carouselTrackClass =
-  "scrollbar-none -mx-1 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-1 pt-2 pb-2";
+  "scrollbar-none grid auto-cols-[100%] grid-flow-col touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain py-2 sm:auto-cols-[calc((100%_-_1rem)/2)]";
 
 export const carouselArrowClass =
   "grid size-10 place-items-center rounded-full border border-card-line bg-arrow-surface text-accent shadow-soft transition-colors hover:border-card-line-strong hover:text-primary active:border-press-fill active:bg-press-fill active:text-press-fill-foreground disabled:pointer-events-none disabled:opacity-40";

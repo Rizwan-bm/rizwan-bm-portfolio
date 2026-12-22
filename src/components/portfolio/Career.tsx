@@ -65,7 +65,7 @@ export function Career() {
         onKeyDown={careerSlider.onKeyDown}
         className={carouselTrackClass}
       >
-      <article className="portfolio-card flex w-[85%] max-w-[376px] shrink-0 snap-start flex-col p-4 sm:w-[360px]">
+      <article className="portfolio-card flex min-w-0 snap-start flex-col p-4">
         <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
           <img
             src={certificateImage.url}
@@ -110,7 +110,7 @@ export function Career() {
         </div>
       </article>
 
-      <article className="portfolio-card flex w-[85%] max-w-[376px] shrink-0 snap-start flex-col p-4 sm:w-[360px]">
+      <article className="portfolio-card flex min-w-0 snap-start flex-col p-4">
         <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
           <img
             src={hpeCertificateImage.url}
@@ -155,7 +155,7 @@ export function Career() {
         </div>
       </article>
 
-      <article className="portfolio-card flex w-[85%] max-w-[376px] shrink-0 snap-start flex-col p-4 sm:w-[360px]">
+      <article className="portfolio-card flex min-w-0 snap-start flex-col p-4">
         <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
           <img
             src={walmartCertificateImage.url}

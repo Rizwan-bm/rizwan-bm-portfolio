@@ -1,4 +1,5 @@
-import { ArrowRight, Briefcase, CalendarDays, Check, Compass, ExternalLink, Users, Wrench } from "lucide-react";
+import { ArrowRight, Briefcase, CalendarDays, Check, ChevronLeft, ChevronRight, Compass, ExternalLink, Users, Wrench } from "lucide-react";
+import { carouselArrowClass, carouselDotActiveClass, carouselDotClass, carouselTrackClass, useCarouselTrack } from "@/hooks/use-carousel-track";
 import certificateImage from "@/assets/commonwealth-career-certificate.jpg.asset.json";
 import hpeCertificateImage from "@/assets/hpe-software-engineering-certificate.jpg.asset.json";
 import walmartCertificateImage from "@/assets/walmart-software-engineering-certificate.jpg.asset.json";
@@ -33,6 +34,8 @@ const walmartSimulationTasks = [
 ];
 
 export function Career() {
+  const careerSlider = useCarouselTrack();
+
   return (
     <Section
       id="career"
@@ -51,8 +54,18 @@ export function Career() {
         ))}
       </div>
 
-      <div className="mx-auto mt-8 grid max-w-3xl auto-rows-fr items-stretch gap-4 sm:grid-cols-2">
-      <article className="portfolio-card flex min-w-0 flex-col p-4">
+      <div className="mx-auto mt-8 max-w-3xl">
+      <p className="mb-4 text-center text-xs text-muted-foreground">Swipe or use the arrows to browse</p>
+      <div aria-hidden className="section-rule mb-4" />
+      <div
+        ref={careerSlider.trackRef}
+        role="region"
+        aria-label="Career certificates slider"
+        tabIndex={0}
+        onKeyDown={careerSlider.onKeyDown}
+        className={carouselTrackClass}
+      >
+      <article className="portfolio-card flex w-[85%] max-w-[376px] shrink-0 snap-start flex-col p-4 sm:w-[360px]">
         <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
           <img
             src={certificateImage.url}
@@ -97,7 +110,7 @@ export function Career() {
         </div>
       </article>
 
-      <article className="portfolio-card flex min-w-0 flex-col p-4">
+      <article className="portfolio-card flex w-[85%] max-w-[376px] shrink-0 snap-start flex-col p-4 sm:w-[360px]">
         <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
           <img
             src={hpeCertificateImage.url}
@@ -142,7 +155,7 @@ export function Career() {
         </div>
       </article>
 
-      <article className="portfolio-card flex min-w-0 flex-col p-4">
+      <article className="portfolio-card flex w-[85%] max-w-[376px] shrink-0 snap-start flex-col p-4 sm:w-[360px]">
         <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
           <img
             src={walmartCertificateImage.url}
@@ -187,6 +200,20 @@ export function Career() {
         </div>
       </article>
 
+      </div>
+      <div className="mt-4 flex items-center justify-center gap-3">
+        <button type="button" onClick={() => careerSlider.slide(-1)} disabled={!careerSlider.canScroll[0]} aria-label="Previous career certificates" className={carouselArrowClass}>
+          <ChevronLeft className="size-5" />
+        </button>
+        <div className="flex items-center gap-1.5">
+          {["Commonwealth Bank", "HPE", "Walmart Global Tech"].map((provider, index) => (
+            <button key={provider} type="button" onClick={() => careerSlider.goTo(index)} aria-label={`Show ${provider} career certificate`} aria-current={index === careerSlider.active ? "true" : undefined} className={index === careerSlider.active ? carouselDotActiveClass : carouselDotClass} />
+          ))}
+        </div>
+        <button type="button" onClick={() => careerSlider.slide(1)} disabled={!careerSlider.canScroll[1]} aria-label="Next career certificates" className={carouselArrowClass}>
+          <ChevronRight className="size-5" />
+        </button>
+      </div>
       </div>
 
       <div className="glass-card mt-10 flex flex-wrap items-center justify-between gap-6 rounded-3xl p-8">

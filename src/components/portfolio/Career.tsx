@@ -3,6 +3,7 @@ import { carouselArrowClass, carouselDotActiveClass, carouselDotClass, carouselT
 import certificateImage from "@/assets/commonwealth-career-certificate.jpg.asset.json";
 import hpeCertificateImage from "@/assets/hpe-software-engineering-certificate.jpg.asset.json";
 import walmartCertificateImage from "@/assets/walmart-software-engineering-certificate.jpg.asset.json";
+import dataScienceCertificateImage from "@/assets/commonwealth-data-science-certificate.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
 
@@ -31,6 +32,13 @@ const walmartSimulationTasks = [
   "Software Architecture",
   "Relational Database Design",
   "Data Munging",
+];
+
+const dataScienceSimulationTasks = [
+  "Data Aggregation and Analysis",
+  "Data Anonymisation",
+  "Propose Data Analysis Approaches",
+  "Designing a Database",
 ];
 
 export function Career() {
@@ -200,13 +208,58 @@ export function Career() {
         </div>
       </article>
 
+      <article className="portfolio-card flex min-w-0 snap-start flex-col p-4">
+        <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
+          <img
+            src={dataScienceCertificateImage.url}
+            alt="B M Rizwan’s Commonwealth Bank Introduction to Data Science Job Simulation certificate"
+            loading="lazy"
+            width={1086}
+            height={768}
+            className="h-full w-full object-contain"
+          />
+        </div>
+        <div className="flex flex-1 flex-col gap-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+                <Briefcase className="size-4" />
+              </span>
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.15em] text-primary uppercase">Job simulation</p>
+                <p className="mt-1 text-xs text-muted-foreground">Commonwealth Bank · Forage</p>
+              </div>
+            </div>
+            <h3 className="mt-3 font-display text-base font-bold">
+              Introduction to Data Science Job Simulation
+            </h3>
+            <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+              <CalendarDays className="size-4 text-primary" /> Completed December 23, 2026
+            </p>
+            <ul className="mt-3 grid gap-1.5 text-xs leading-relaxed text-desc-text">
+              {dataScienceSimulationTasks.map((task) => (
+                <li key={task} className="flex items-center gap-2">
+                  <Check className="size-4 shrink-0 text-accent" /> {task}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Button asChild variant="outline" size="sm" className="mt-auto w-full rounded-full">
+            <a href="https://www.theforage.com/completion-certificates/2sNmYuurxgpFYawco/smwfytX3mcLboA9bf_2sNmYuurxgpFYawco_6b22bcc665e16327b53e3d5d_1798041228506_completion_certificate.pdf" target="_blank" rel="noreferrer">
+              View certificate <ExternalLink />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+        </div>
+      </article>
+
       </div>
       <div className="mt-4 flex items-center justify-center gap-3">
         <button type="button" onClick={() => careerSlider.slide(-1)} disabled={!careerSlider.canScroll[0]} aria-label="Previous career certificates" className={carouselArrowClass}>
           <ChevronLeft className="size-5" />
         </button>
         <div className="flex items-center gap-1.5">
-          {["Commonwealth Bank", "HPE", "Walmart Global Tech"].map((provider, index) => (
+          {["Commonwealth Bank", "HPE", "Walmart Global Tech", "Commonwealth Bank Data Science"].map((provider, index) => (
             <button key={provider} type="button" onClick={() => careerSlider.goTo(index)} aria-label={`Show ${provider} career certificate`} aria-current={index === careerSlider.active ? "true" : undefined} className={index === careerSlider.active ? carouselDotActiveClass : carouselDotClass} />
           ))}
         </div>

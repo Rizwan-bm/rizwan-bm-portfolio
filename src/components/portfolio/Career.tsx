@@ -1,4 +1,4 @@
-import { ArrowRight, Briefcase, CalendarDays, Check, ChevronLeft, ChevronRight, Compass, ExternalLink, Users, Wrench } from "lucide-react";
+import { ArrowRight, Briefcase, CalendarDays, Check, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { carouselArrowClass, carouselDotActiveClass, carouselDotClass, carouselTrackClass, useCarouselTrack } from "@/hooks/use-carousel-track";
 import certificateImage from "@/assets/commonwealth-career-certificate.jpg.asset.json";
 import hpeCertificateImage from "@/assets/hpe-software-engineering-certificate.jpg.asset.json";
@@ -6,12 +6,6 @@ import walmartCertificateImage from "@/assets/walmart-software-engineering-certi
 import dataScienceCertificateImage from "@/assets/commonwealth-data-science-certificate.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
-
-const points = [
-  { icon: Wrench, title: "Developing Skills", text: "Practising daily with modern web and backend technologies." },
-  { icon: Users, title: "Team Collaboration", text: "Eager to learn from experienced engineers and contribute." },
-  { icon: Compass, title: "Seeking Opportunities", text: "Open to internships and junior engineering roles." },
-];
 
 const simulationTasks = [
   "Create a Website",
@@ -52,16 +46,6 @@ export function Career() {
       title="Associate Software Engineer — Career Beginning"
       description="I'm at the start of my software engineering journey, actively developing my technical skills and seeking opportunities to gain practical experience and contribute to real-world software projects."
     >
-      <div className="grid gap-5 sm:grid-cols-3">
-        {points.map((p) => (
-          <article key={p.title} className="glass-card rounded-2xl p-6">
-            <p.icon className="size-5 text-primary" />
-            <h3 className="mt-4 font-display text-base font-semibold">{p.title}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{p.text}</p>
-          </article>
-        ))}
-      </div>
-
       <div className="mx-auto mt-8 max-w-3xl">
       <p className="mb-4 text-center text-xs text-muted-foreground">Swipe or use the arrows to browse</p>
       <div aria-hidden className="section-rule mb-4" />

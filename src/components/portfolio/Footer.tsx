@@ -2,7 +2,6 @@ import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
 const links = [
   { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
   { label: "Skills", href: "#skills" },
   { label: "Services", href: "#services" },
   { label: "Portfolio", href: "#portfolio" },

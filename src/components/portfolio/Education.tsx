@@ -8,6 +8,36 @@ const items = [
     status: "Completed",
   },
   {
+    title: "Front-End Web Development",
+    org: "University of Moratuwa",
+    status: "Completed",
+  },
+  {
+    title: "Data Science & Analytics",
+    org: "HP LIFE",
+    status: "Completed",
+  },
+  {
+    title: "AI for Beginners",
+    org: "HP LIFE",
+    status: "Completed",
+  },
+  {
+    title: "Professional Networking for Career Growth",
+    org: "HP LIFE",
+    status: "Completed",
+  },
+  {
+    title: "Introduction to Cybersecurity Awareness",
+    org: "HP LIFE",
+    status: "Completed",
+  },
+  {
+    title: "Introduction to Modern AI",
+    org: "Cisco Networking Academy",
+    status: "Completed",
+  },
+  {
     title: "Professional Certificate of Artificial Intelligence and Robotics",
     org: "Professional Certification",
     status: "Completed",

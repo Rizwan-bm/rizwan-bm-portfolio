@@ -54,7 +54,7 @@ export function Career() {
       title="Associate Software Engineer — Career Beginning"
       description="I'm at the start of my software engineering journey, actively developing my technical skills and seeking opportunities to gain practical experience and contribute to real-world software projects."
     >
-      <div className="mx-auto mt-8 max-w-3xl">
+      <div className="relative mt-8">
       <p className="mb-4 text-center text-xs text-muted-foreground">Swipe or use the arrows to browse</p>
       <div aria-hidden className="section-rule mb-4" />
       <div
@@ -63,10 +63,10 @@ export function Career() {
         aria-label="Career certificates slider"
         tabIndex={0}
         onKeyDown={careerSlider.onKeyDown}
-        className={carouselTrackClass}
+        className={`${carouselTrackClass} lg:auto-cols-[calc((100%_-_3rem)/4)]`}
       >
-      <article className="portfolio-card flex min-w-0 snap-start flex-col p-4">
-        <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
+      <article className="portfolio-card flex min-w-0 snap-start flex-col rounded-xl p-4">
+        <div className="portfolio-thumb mb-3 aspect-[4/3] shrink-0 overflow-hidden rounded-lg">
           <img
             src={certificateImage.url}
             alt="B M Rizwan’s Commonwealth Bank Introduction to Software Engineering Job Simulation certificate"
@@ -76,10 +76,10 @@ export function Career() {
             className="h-full w-full object-contain"
           />
         </div>
-        <div className="flex flex-1 flex-col gap-4">
+        <div className="flex flex-1 flex-col gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+              <span className="grid size-6 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
                 <Briefcase className="size-4" />
               </span>
               <div>
@@ -87,16 +87,16 @@ export function Career() {
                 <p className="mt-1 text-xs text-muted-foreground">Commonwealth Bank · Forage</p>
               </div>
             </div>
-            <h3 className="mt-3 font-display text-base font-bold">
+            <h3 className="mt-3 font-display text-sm font-semibold leading-snug">
               Introduction to Software Engineering Job Simulation
             </h3>
             <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-              <CalendarDays className="size-4 text-primary" /> Completed December 17, 2026
+              <CalendarDays className="size-3.5 shrink-0 text-primary" /> Completed December 17, 2026
             </p>
             <ul className="mt-3 grid gap-1.5 text-xs leading-relaxed text-desc-text">
               {simulationTasks.map((task) => (
                 <li key={task} className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-accent" /> {task}
+                  <Check className="size-3.5 shrink-0 text-accent" /> {task}
                 </li>
               ))}
             </ul>
@@ -110,8 +110,8 @@ export function Career() {
         </div>
       </article>
 
-      <article className="portfolio-card flex min-w-0 snap-start flex-col p-4">
-        <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
+      <article className="portfolio-card flex min-w-0 snap-start flex-col rounded-xl p-4">
+        <div className="portfolio-thumb mb-3 aspect-[4/3] shrink-0 overflow-hidden rounded-lg">
           <img
             src={hpeCertificateImage.url}
             alt="B M Rizwan’s HPE Software Engineering Job Simulation certificate"
@@ -121,10 +121,10 @@ export function Career() {
             className="h-full w-full object-contain"
           />
         </div>
-        <div className="flex flex-1 flex-col gap-4">
+        <div className="flex flex-1 flex-col gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+              <span className="grid size-6 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
                 <Briefcase className="size-4" />
               </span>
               <div>
@@ -132,16 +132,16 @@ export function Career() {
                 <p className="mt-1 text-xs text-muted-foreground">HPE · Forage</p>
               </div>
             </div>
-            <h3 className="mt-3 font-display text-base font-bold">
+            <h3 className="mt-3 font-display text-sm font-semibold leading-snug">
               Software Engineering Job Simulation
             </h3>
             <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-              <CalendarDays className="size-4 text-primary" /> Completed December 18, 2026
+              <CalendarDays className="size-3.5 shrink-0 text-primary" /> Completed December 18, 2026
             </p>
             <ul className="mt-3 grid gap-1.5 text-xs leading-relaxed text-desc-text">
               {hpeSimulationTasks.map((task) => (
                 <li key={task} className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-accent" /> {task}
+                  <Check className="size-3.5 shrink-0 text-accent" /> {task}
                 </li>
               ))}
             </ul>
@@ -155,8 +155,8 @@ export function Career() {
         </div>
       </article>
 
-      <article className="portfolio-card flex min-w-0 snap-start flex-col p-4">
-        <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
+      <article className="portfolio-card flex min-w-0 snap-start flex-col rounded-xl p-4">
+        <div className="portfolio-thumb mb-3 aspect-[4/3] shrink-0 overflow-hidden rounded-lg">
           <img
             src={walmartCertificateImage.url}
             alt="B M Rizwan’s Walmart Global Tech Advanced Software Engineering Job Simulation certificate"
@@ -166,10 +166,10 @@ export function Career() {
             className="h-full w-full object-contain"
           />
         </div>
-        <div className="flex flex-1 flex-col gap-4">
+        <div className="flex flex-1 flex-col gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+              <span className="grid size-6 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
                 <Briefcase className="size-4" />
               </span>
               <div>
@@ -177,16 +177,16 @@ export function Career() {
                 <p className="mt-1 text-xs text-muted-foreground">Walmart Global Tech · Forage</p>
               </div>
             </div>
-            <h3 className="mt-3 font-display text-base font-bold">
+            <h3 className="mt-3 font-display text-sm font-semibold leading-snug">
               Advanced Software Engineering Job Simulation
             </h3>
             <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-              <CalendarDays className="size-4 text-primary" /> Completed December 22, 2026
+              <CalendarDays className="size-3.5 shrink-0 text-primary" /> Completed December 22, 2026
             </p>
             <ul className="mt-3 grid gap-1.5 text-xs leading-relaxed text-desc-text">
               {walmartSimulationTasks.map((task) => (
                 <li key={task} className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-accent" /> {task}
+                  <Check className="size-3.5 shrink-0 text-accent" /> {task}
                 </li>
               ))}
             </ul>
@@ -200,8 +200,8 @@ export function Career() {
         </div>
       </article>
 
-      <article className="portfolio-card flex min-w-0 snap-start flex-col p-4">
-        <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
+      <article className="portfolio-card flex min-w-0 snap-start flex-col rounded-xl p-4">
+        <div className="portfolio-thumb mb-3 aspect-[4/3] shrink-0 overflow-hidden rounded-lg">
           <img
             src={dataScienceCertificateImage.url}
             alt="B M Rizwan’s Commonwealth Bank Introduction to Data Science Job Simulation certificate"
@@ -211,10 +211,10 @@ export function Career() {
             className="h-full w-full object-contain"
           />
         </div>
-        <div className="flex flex-1 flex-col gap-4">
+        <div className="flex flex-1 flex-col gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+              <span className="grid size-6 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
                 <Briefcase className="size-4" />
               </span>
               <div>
@@ -222,16 +222,16 @@ export function Career() {
                 <p className="mt-1 text-xs text-muted-foreground">Commonwealth Bank · Forage</p>
               </div>
             </div>
-            <h3 className="mt-3 font-display text-base font-bold">
+            <h3 className="mt-3 font-display text-sm font-semibold leading-snug">
               Introduction to Data Science Job Simulation
             </h3>
             <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-              <CalendarDays className="size-4 text-primary" /> Completed December 23, 2026
+              <CalendarDays className="size-3.5 shrink-0 text-primary" /> Completed December 23, 2026
             </p>
             <ul className="mt-3 grid gap-1.5 text-xs leading-relaxed text-desc-text">
               {dataScienceSimulationTasks.map((task) => (
                 <li key={task} className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-accent" /> {task}
+                  <Check className="size-3.5 shrink-0 text-accent" /> {task}
                 </li>
               ))}
             </ul>
@@ -245,8 +245,8 @@ export function Career() {
         </div>
       </article>
 
-      <article className="portfolio-card flex min-w-0 snap-start flex-col p-4">
-        <div className="portfolio-thumb mb-4 aspect-[1920/1359] shrink-0 overflow-hidden rounded-lg">
+      <article className="portfolio-card flex min-w-0 snap-start flex-col rounded-xl p-4">
+        <div className="portfolio-thumb mb-3 aspect-[4/3] shrink-0 overflow-hidden rounded-lg">
           <img
             src={ventureCertificateImage.url}
             alt="B M Rizwan’s H2 Ventures Venture Capital Job Simulation certificate"
@@ -256,10 +256,10 @@ export function Career() {
             className="h-full w-full object-contain"
           />
         </div>
-        <div className="flex flex-1 flex-col gap-4">
+        <div className="flex flex-1 flex-col gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+              <span className="grid size-6 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
                 <Briefcase className="size-4" />
               </span>
               <div>
@@ -267,16 +267,16 @@ export function Career() {
                 <p className="mt-1 text-xs text-muted-foreground">H2 Ventures · Forage</p>
               </div>
             </div>
-            <h3 className="mt-3 font-display text-base font-bold">
+            <h3 className="mt-3 font-display text-sm font-semibold leading-snug">
               Venture Capital Job Simulation
             </h3>
             <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-              <CalendarDays className="size-4 text-primary" /> Completed December 25, 2026
+              <CalendarDays className="size-3.5 shrink-0 text-primary" /> Completed December 25, 2026
             </p>
             <ul className="mt-3 grid gap-1.5 text-xs leading-relaxed text-desc-text">
               {ventureSimulationTasks.map((task) => (
                 <li key={task} className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-accent" /> {task}
+                  <Check className="size-3.5 shrink-0 text-accent" /> {task}
                 </li>
               ))}
             </ul>

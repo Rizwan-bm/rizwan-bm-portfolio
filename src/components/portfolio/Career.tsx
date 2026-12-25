@@ -5,6 +5,7 @@ import hpeCertificateImage from "@/assets/hpe-software-engineering-certificate.j
 import walmartCertificateImage from "@/assets/walmart-software-engineering-certificate.jpg.asset.json";
 import dataScienceCertificateImage from "@/assets/commonwealth-data-science-certificate.jpg.asset.json";
 import ventureCertificateImage from "@/assets/h2-ventures-career-certificate.jpg.asset.json";
+import cloudCertificateImage from "@/assets/datacom-cloud-career-certificate.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
 
@@ -41,6 +42,11 @@ const ventureSimulationTasks = [
   "Investment selection processes",
   "Startup Valuation",
   "Startup Growth",
+];
+
+const cloudSimulationTasks = [
+  "Register an application on the cloud",
+  "Create a GitHub Action workflow",
 ];
 
 export function Career() {
@@ -290,13 +296,58 @@ export function Career() {
         </div>
       </article>
 
+      <article className="portfolio-card flex min-w-0 snap-start flex-col rounded-xl p-4">
+        <div className="portfolio-thumb mb-3 aspect-[4/3] shrink-0 overflow-hidden rounded-lg">
+          <img
+            src={cloudCertificateImage.url}
+            alt="B M Rizwan’s Datacom Introduction to Cloud Job Simulation certificate"
+            loading="lazy"
+            width={1086}
+            height={768}
+            className="h-full w-full object-contain"
+          />
+        </div>
+        <div className="flex flex-1 flex-col gap-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="grid size-6 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+                <Briefcase className="size-4" />
+              </span>
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.15em] text-primary uppercase">Job simulation</p>
+                <p className="mt-1 text-xs text-muted-foreground">Datacom · Forage</p>
+              </div>
+            </div>
+            <h3 className="mt-3 font-display text-sm font-semibold leading-snug">
+              Introduction to Cloud Job Simulation
+            </h3>
+            <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+              <CalendarDays className="size-3.5 shrink-0 text-primary" /> Completed December 25, 2026
+            </p>
+            <ul className="mt-3 grid gap-1.5 text-xs leading-relaxed text-desc-text">
+              {cloudSimulationTasks.map((task) => (
+                <li key={task} className="flex items-center gap-2">
+                  <Check className="size-3.5 shrink-0 text-accent" /> {task}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Button asChild variant="outline" size="sm" className="mt-auto w-full rounded-full">
+            <a href="https://www.theforage.com/completion-certificates/gCW7Xki5Y3vNpBmnn/qsuRRyXDZ7Dj2QFx4_gCW7Xki5Y3vNpBmnn_6b22bcc665e16327b53e3d5d_1798210799232_completion_certificate.pdf" target="_blank" rel="noreferrer">
+              View certificate <ExternalLink />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+        </div>
+      </article>
+
       </div>
       <div className="mt-4 flex items-center justify-center gap-3">
         <button type="button" onClick={() => careerSlider.slide(-1)} disabled={!careerSlider.canScroll[0]} aria-label="Previous career certificates" className={carouselArrowClass}>
           <ChevronLeft className="size-5" />
         </button>
         <div className="flex items-center gap-1.5">
-          {["Commonwealth Bank", "HPE", "Walmart Global Tech", "Commonwealth Bank Data Science", "H2 Ventures"].map((provider, index) => (
+          {["Commonwealth Bank", "HPE", "Walmart Global Tech", "Commonwealth Bank Data Science", "H2 Ventures", "Datacom"].map((provider, index) => (
             <button key={provider} type="button" onClick={() => careerSlider.goTo(index)} aria-label={`Show ${provider} career certificate`} aria-current={index === careerSlider.active ? "true" : undefined} className={index === careerSlider.active ? carouselDotActiveClass : carouselDotClass} />
           ))}
         </div>
